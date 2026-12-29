@@ -26,29 +26,30 @@ html{background:var(--bg);}
 .sync-dot.syncing{background:var(--gold);animation:pulse 1s infinite;}
 .sync-dot.error{background:var(--red);}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
-.countdown-card{background:linear-gradient(135deg,#e8f4e8 0%,#f0f7ee 100%);border:1px solid rgba(125,184,122,0.3);border-radius:16px;padding:16px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;}
-.countdown-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:radial-gradient(circle,rgba(125,184,122,0.12) 0%,transparent 70%);}
-.countdown-days{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--pistachio);letter-spacing:0.02em;line-height:1;flex-shrink:0;}
-.countdown-right{flex:1;}
-.countdown-label{font-size:9px;font-weight:700;color:var(--pistachio);letter-spacing:0.1em;opacity:0.8;margin-bottom:2px;}
-.countdown-goal{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:6px;}
-.countdown-bar-bg{background:var(--surface3);border-radius:4px;height:4px;overflow:hidden;}
-.countdown-bar-fill{height:100%;background:linear-gradient(90deg,var(--pistachio),#aad6a8);border-radius:4px;transition:width 0.6s ease;}
-.countdown-pct{font-size:9px;color:var(--muted);margin-top:4px;}
-.sliders-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;}
-.slider-row{margin-bottom:14px;}
-.slider-row:last-child{margin-bottom:0;}
-.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
-.slider-label{font-size:12px;font-weight:600;color:var(--text);}
-.slider-value{font-size:12px;font-weight:700;color:var(--gold);min-width:48px;text-align:right;}
-input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:4px;outline:none;cursor:pointer;}
-input[type=range].sleep-slider{background:linear-gradient(90deg,var(--blue) var(--pct,0%),var(--surface3) var(--pct,0%));}
-input[type=range].scroll-slider{background:linear-gradient(90deg,var(--red) var(--pct,0%),var(--surface3) var(--pct,0%));}
-input[type=range].water-slider{background:linear-gradient(90deg,var(--blue) var(--pct,0%),var(--surface3) var(--pct,0%));}
-input[type=range].sugar-slider{background:linear-gradient(90deg,var(--green) var(--pct,0%),var(--surface3) var(--pct,0%));}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--text);box-shadow:0 2px 6px rgba(0,0,0,0.5);cursor:pointer;}
-.slider-ticks{display:flex;justify-content:space-between;margin-top:4px;}
-.slider-tick{font-size:9px;color:var(--muted);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.05em;color:var(--text);line-height:1;}
+.card-note{font-size:12px;color:var(--muted2);}
+.day-switch{display:flex;background:var(--surface2);border-radius:10px;padding:3px;}
+.day-switch button{border:0;background:none;font:600 13px 'Inter',sans-serif;color:var(--muted2);padding:0 12px;min-height:38px;border-radius:8px;cursor:pointer;}
+.day-switch button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.12);}
+.ci-row{padding:12px 0;border-top:1px solid var(--border);}
+.ci-row:last-child{padding-bottom:0;}
+.ci-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:14px;font-weight:600;}
+.ci-val{font-size:13px;color:var(--muted2);font-weight:500;}
+.ci-val.hit{color:#3f7a3c;font-weight:700;}
+.ci-val.part{color:#8a5a2c;font-weight:700;}
+.ci-val.miss{color:#b03f3f;font-weight:700;}
+.ci-opts{display:flex;gap:5px;}
+.ci-opts button{flex:1 1 0;min-width:0;min-height:44px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;font:600 13px 'Inter',sans-serif;color:var(--text);cursor:pointer;padding:0;touch-action:manipulation;}
+.ci-opts button[aria-pressed=true]{background:var(--pistachio);border-color:var(--pistachio);color:#1a1a16;}
+.tgt{display:grid;grid-template-columns:76px 1fr 40px;gap:10px;align-items:center;font-size:13px;font-weight:600;margin-top:10px;}
+.tgt .bar{height:8px;border-radius:4px;background:var(--surface3);overflow:hidden;}
+.tgt .bar i{display:block;height:100%;background:var(--pistachio);border-radius:4px;transition:width .4s ease;}
+.tgt span:last-child{text-align:right;}
+.nudge{font-size:14px;line-height:1.45;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:var(--pistachio-dim);}
+.recap-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:9px 0;border-top:1px solid var(--border);}
+.recap-row b{text-align:right;}
 .level-card{background:linear-gradient(135deg,#eaf5e9 0%,#f5faf4 60%);border:1px solid rgba(125,184,122,0.3);border-radius:16px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden;}
 .level-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(125,184,122,0.1) 0%,transparent 70%);}
 .level-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
@@ -85,10 +86,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .weekly-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.06em;color:var(--gold);margin-bottom:12px;}
 .week-days{display:flex;gap:6px;}
 .week-day{flex:1;text-align:center;}
-.week-day-label{font-size:8px;color:var(--muted);margin-bottom:4px;font-weight:600;}
+.week-day-label{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;}
 .week-day-dot{width:28px;height:28px;border-radius:50%;background:var(--surface3);border:1px solid var(--border);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;}
 .week-day-dot.active{background:var(--gold-dim);border-color:var(--gold);}
-.week-day-dot.today{background:var(--pistachio);border-color:var(--pistachio);}
+.week-day-dot.today{box-shadow:0 0 0 2px var(--pistachio);border-color:var(--surface);}
 .week-multi{font-size:8px;color:var(--gold);text-align:center;margin-top:2px;font-weight:700;}
 .activity-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
 .activity-icon{width:40px;height:40px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
@@ -262,69 +263,34 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
     <span id="syncText">Not synced</span>
     <span style="margin-left:auto;cursor:pointer;font-size:10px;color:var(--gold);" onclick="showScreen('settings',document.querySelectorAll('.nav-item')[3])">Setup →</span>
   </div>
-  <div class="countdown-card">
-    <div class="countdown-days" id="countdownDays">—</div>
-    <div class="countdown-right">
-      <div class="countdown-label">DAYS UNTIL DEC 31 2027</div>
-      <div class="countdown-goal">Get lean. Build muscle.<br>Sleep better. Stay disciplined.</div>
-      <div class="countdown-bar-bg"><div class="countdown-bar-fill" id="countdownBar" style="width:0%"></div></div>
-      <div class="countdown-pct" id="countdownPct"></div>
+  <div class="nudge" id="nudge"></div>
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">Daily check-in</div><div class="card-note" id="ciNote"></div></div>
+      <div class="day-switch"><button id="ciToday" onclick="setCheckinDay(0)">Today</button><button id="ciYest" onclick="setCheckinDay(1)">Yesterday</button></div>
     </div>
+    <div id="checkin"></div>
   </div>
-  <div class="level-card">
-    <div class="level-row">
-      <div class="level-badge" id="levelName">Lv 1 — Rookie</div>
-      <div class="xp-display"><strong id="currentXP">0</strong> XP</div>
-    </div>
-    <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBar" style="width:0%"></div></div>
-    <div class="xp-label"><span id="xpMin">0</span><span id="xpNext">Next: Grinder</span><span id="xpMax">500</span></div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">This week</div><div class="card-note" id="yearNote"></div></div>
+    <div class="week-days" id="weekDays"></div>
+    <div id="weekTargets"></div>
   </div>
   <div class="score-row">
     <div class="score-box"><div class="score-val gold" id="scoreStreak">0</div><div class="score-label">Streak 🔥</div></div>
     <div class="score-box"><div class="score-val green" id="scoreDisc">—</div><div class="score-label">Today Score</div></div>
-    <div class="score-box"><div class="score-val blue" id="scoreWeek">0</div><div class="score-label">This Week</div></div>
+    <div class="score-box"><div class="score-val blue" id="scoreWeek">0</div><div class="score-label">Active days</div></div>
   </div>
-  <div class="weekly-card">
-    <div class="weekly-title">This Week</div>
-    <div class="week-days" id="weekDays"></div>
+  <div class="level-card">
+    <div class="level-row">
+      <div class="level-badge" id="levelName">Lv 1 — Rookie</div>
+      <div class="xp-display"><strong id="currentXP">0</strong> XP <span id="xpYear"></span></div>
+    </div>
+    <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBar" style="width:0%"></div></div>
+    <div class="xp-label"><span id="xpMin">0</span><span id="xpNext"></span><span id="xpMax"></span></div>
   </div>
   <div class="section-title">Badges</div>
   <div class="badges-row" id="badgesRow"></div>
-  <div class="section-title">Daily Check-in</div>
-  <div class="sliders-card">
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">😴 Sleep</span>
-        <span class="slider-value" id="val-sleep">—</span>
-      </div>
-      <input type="range" class="sleep-slider" id="sl-sleep" min="0" max="12" step="0.5" value="0" oninput="updateSlider('sleep',this.value)">
-      <div class="slider-ticks"><span class="slider-tick">0h</span><span class="slider-tick">4h</span><span class="slider-tick">8h</span><span class="slider-tick">12h</span></div>
-    </div>
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">📱 Screen scroll time</span>
-        <span class="slider-value" id="val-scroll">—</span>
-      </div>
-      <input type="range" class="scroll-slider" id="sl-scroll" min="0" max="6" step="0.5" value="0" oninput="updateSlider('scroll',this.value)">
-      <div class="slider-ticks"><span class="slider-tick">0h</span><span class="slider-tick">2h</span><span class="slider-tick">4h</span><span class="slider-tick">6h+</span></div>
-    </div>
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">💧 Water</span>
-        <span class="slider-value" id="val-water">—</span>
-      </div>
-      <input type="range" class="water-slider" id="sl-water" min="0" max="4" step="0.25" value="0" oninput="updateSlider('water',this.value)">
-      <div class="slider-ticks"><span class="slider-tick">0L</span><span class="slider-tick">1L</span><span class="slider-tick">2L</span><span class="slider-tick">3L</span><span class="slider-tick">4L</span></div>
-    </div>
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">🍬 Sugar intake</span>
-        <span class="slider-value" id="val-sugar">—</span>
-      </div>
-      <input type="range" class="sugar-slider" id="sl-sugar" min="0" max="4" step="1" value="0" oninput="updateSlider('sugar',this.value)">
-      <div class="slider-ticks"><span class="slider-tick">None</span><span class="slider-tick">Little</span><span class="slider-tick">Some</span><span class="slider-tick">A lot</span><span class="slider-tick">Too much</span></div>
-    </div>
-  </div>
   <div class="section-title">Recent Activity</div>
   <div id="recentActivity"></div>
 </div>
@@ -439,7 +405,7 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
     <div class="section-title">Latest vs Starting Point</div>
     <div class="metric-cards" id="metricCards"></div>
     <hr>
-    <div class="section-title">Oct–Dec Goal Progress</div>
+    <div class="section-title">Goal Progress</div>
     <div id="goalProgress"></div>
   </div>
   <div id="progressTab-activity" style="display:none;">
@@ -448,7 +414,9 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
       <div class="score-box"><div class="score-val green" id="totalXPEarned">0</div><div class="score-label">XP Earned</div></div>
       <div class="score-box"><div class="score-val blue" id="activeDays">0</div><div class="score-label">Active Days</div></div>
     </div>
-    <div class="section-title">All Sessions</div>
+    <div class="tabs" id="yearTabs"></div>
+    <div class="card" id="recap"></div>
+    <div class="section-title">Sessions</div>
     <div id="allSessions"></div>
   </div>
   <div id="progressTab-habits" style="display:none;">
@@ -474,27 +442,30 @@ hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
     <input class="setup-input" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/..." />
     <button class="btn-primary" style="margin-top:10px;" onclick="saveScriptUrl()">Connect Sync</button>
   </div>
-  <div class="section-title">Goal — Oct to Dec 2026</div>
+  <div class="section-title">2027 Goals</div>
   <div class="weekly-card">
     <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span style="font-size:13px;color:var(--muted2);">Target weight</span><span style="font-size:13px;font-weight:700;color:var(--gold);" id="goalWeightDisplay">Not set</span></div>
     <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span style="font-size:13px;color:var(--muted2);">Belly target</span><span style="font-size:13px;font-weight:700;color:var(--gold);" id="goalBellyDisplay">Not set</span></div>
-    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--muted2);">Sessions/week</span><span style="font-size:13px;font-weight:700;color:var(--gold);" id="goalSessionsDisplay">Not set</span></div>
+    <div style="display:flex;justify-content:space-between;"><span style="font-size:13px;color:var(--muted2);">Each week</span><span style="font-size:13px;font-weight:700;color:var(--gold);" id="goalSessionsDisplay">Not set</span></div>
   </div>
   <div class="section-title">Set Your Goals</div>
   <div class="body-inputs" style="margin-bottom:10px;">
     <div class="num-input-wrap"><label>TARGET WEIGHT (kg)</label><input type="number" id="goal-weight" placeholder="0" step="0.5"></div>
     <div class="num-input-wrap"><label>BELLY TARGET (cm)</label><input type="number" id="goal-belly" placeholder="0" step="0.5"></div>
   </div>
-  <div class="num-input-wrap" style="margin-bottom:10px;"><label>SESSIONS PER WEEK</label><input type="number" id="goal-sessions" placeholder="4" min="1" max="7"></div>
+  <div class="body-inputs" style="margin-bottom:10px;">
+    <div class="num-input-wrap"><label>GYM DAYS A WEEK</label><input type="number" id="goal-gym" placeholder="4" min="1" max="7"></div>
+    <div class="num-input-wrap"><label>RUNS A WEEK</label><input type="number" id="goal-runs" placeholder="2" min="0" max="7"></div>
+  </div>
   <button class="btn-primary" onclick="saveGoals()">Save Goals</button>
   <hr>
   <div class="section-title">Data</div>
   <button class="btn-secondary" onclick="syncNow()">↻ Sync Now</button>
   <button class="btn-secondary" onclick="exportData()">Export CSV</button>
-  <button class="btn-secondary" onclick="clearConfirm()">Reset All Data</button>
+  <button class="btn-secondary" onclick="clearConfirm()">Clear This Phone's Copy</button>
   <div class="status" id="settingsStatus"></div>
   <hr>
-  <div style="text-align:center;color:var(--muted);font-size:11px;padding:10px 0;">Stay Disciplined · Oct–Dec 2026 · Built for Jai</div>
+  <div style="text-align:center;color:var(--muted);font-size:11px;padding:10px 0;">Stay Disciplined · Built for Jai</div>
 </div>
 
 <div class="bottom-nav">
@@ -569,63 +540,90 @@ function setSyncStatus(status, msg) {
   document.getElementById('syncText').textContent=msg;
 }
 
-async function apiCall(action, data={}) {
-  if (!scriptUrl) return null;
-  try {
-    setSyncStatus('syncing','Syncing...');
-    const res = await fetch(scriptUrl, { method:'POST', body:JSON.stringify({action,...data}) });
-    const json = await res.json();
-    if (json.success) setSyncStatus('synced','Synced · '+new Date().toLocaleTimeString());
-    else setSyncStatus('error','Sync error');
-    return json;
-  } catch(e) { setSyncStatus('error','Sync failed'); return null; }
+// Every write goes into a queue saved on the phone, and leaves it only once the Sheet confirms.
+const OUT_KEY='sdOutbox';
+let outbox=[]; try{ outbox=JSON.parse(localStorage.getItem(OUT_KEY)||'[]'); }catch(e){}
+let sending=null, flushTimer=null, lastLoad=0, loading=false;
+function saveOutbox(){ localStorage.setItem(OUT_KEY,JSON.stringify(outbox)); }
+// key: a later write with the same key replaces an earlier one that has not been sent
+function apiCall(action,data={},key){
+  if(!scriptUrl) return;
+  if(key) outbox=outbox.filter(o=>o.key!==key||o.id===sending);
+  outbox.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),action,data,key});
+  saveOutbox(); clearTimeout(flushTimer); flushTimer=setTimeout(flush,700);
+}
+async function flush(){
+  if(!scriptUrl||sending) return;
+  while(outbox.length){
+    const o=outbox[0]; sending=o.id; setSyncStatus('syncing','Saving...');
+    let ok=false, reached=false;
+    try{
+      const res=await fetch(scriptUrl,{method:'POST',body:JSON.stringify({action:o.action,...o.data})});
+      ok=!!(await res.json()).success; reached=true;
+    }catch(e){}
+    sending=null;
+    if(ok){ outbox=outbox.filter(x=>x.id!==o.id); saveOutbox(); continue; }
+    if(reached&&outbox.length>1){ outbox.push(outbox.shift()); saveOutbox(); }
+    setSyncStatus('error',`Saved on this phone · ${outbox.length} waiting to sync`); return;
+  }
+  setSyncStatus('synced','Synced · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
 }
 
-async function loadFromSheet() {
-  if (!scriptUrl) return;
-  setSyncStatus('syncing','Loading...');
-  try {
-    const res = await fetch(scriptUrl+'?action=loadAll');
-    const json = await res.json();
-    if (json.success) {
-      // Merge sessions: combine local + Sheets, dedupe by ts then date+type
-      const localSessions = state.sessions||[];
-      const sheetSessions = json.sessions||[];
-      const merged = [...localSessions];
-      sheetSessions.forEach(ss => {
-        const exists = merged.some(ls =>
-          (ls.ts && ss.ts && ls.ts===ss.ts) ||
-          (ls.date===ss.date && ls.type===ss.type)
-        );
-        if (!exists) merged.push(ss);
-      });
-      merged.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-      state.sessions = merged;
+function addDays(iso,n){ const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return localDateStr(d); }
+function dayDiff(a,b){ return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5); }
+// The Sheet script returns dates in UTC, which lands a day early for Melbourne. Exercises carry the
+// true date they were logged, so compare the two to find the offset (0 once the script is fixed).
+function sheetShift(sessions){
+  const n={}; sessions.forEach(x=>{ const t=x.exercises&&x.exercises[0]&&x.exercises[0].date; if(t&&x.date){ const d=dayDiff(x.date,t); if(d===0||d===1) n[d]=(n[d]||0)+1; } });
+  if(!n[0]&&!n[1]) return 1;
+  return (n[1]||0)>=(n[0]||0)?1:0;
+}
+function fromNotes(x){
+  const m=/^(Incline Walk|Hike|Run|HIIT)\b/.exec(x.notes||''); if(m) x.cardioType=m[1];
+  const p=/(\d+) push-ups/.exec(x.notes||''); if(p) x.pushups=+p[1];
+  return x;
+}
+function mergeSheet(json){
+  const sh=sheetShift(json.sessions||[]), fix=d=>sh?addDays(d,sh):d;
+  // Sessions logged here have a numeric ts. Copies pulled from the Sheet have a text ts and are rebuilt each time.
+  const local=state.sessions.filter(x=>typeof x.ts==='number'), used=new Set(), extra=[];
+  (json.sessions||[]).forEach(r=>{
+    const x=fromNotes({...r,date:fix(r.date)});
+    const i=local.findIndex((l,k)=>!used.has(k)&&l.date===x.date&&l.type===x.type);
+    if(i>=0){ used.add(i); return; }
+    const twin=e=>e.type===x.type&&e.date===x.date&&(x.notes||(x.exercises||[]).length)&&e.notes===x.notes&&JSON.stringify(e.exercises)===JSON.stringify(x.exercises);
+    if(!extra.some(twin)&&!local.some(l=>twin({...l,notes:sheetNotes(l)}))) extra.push(x);
+  });
+  state.sessions=[...local,...extra].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
 
-      // Merge habits: Sheets wins only for days not already in local
-      const sheetHabits = json.habits||{};
-      Object.keys(sheetHabits).forEach(day => {
-        if (!state.habits[day]) state.habits[day] = sheetHabits[day];
-      });
+  const same=(a,b)=>['weight','belly','chest','arms'].every(k=>(a[k]||null)===(b[k]||null));
+  const hs=json.habits||{}, norm=h=>JSON.stringify(Object.entries(h).sort());
+  if(sh&&!state.datesFixed){ // one-off: remove the day-early copies older versions stored
+    state.bodyMetrics=state.bodyMetrics.filter(l=>!(json.bodyMetrics||[]).some(b=>b.date===l.date&&same(b,l)));
+    Object.keys(hs).forEach(d=>{ if(state.habits[d]&&norm(state.habits[d])===norm(hs[d])) delete state.habits[d]; });
+  }
+  state.datesFixed=true;
+  (json.bodyMetrics||[]).forEach(b=>{ const d=fix(b.date); if(!state.bodyMetrics.some(l=>l.date===d)) state.bodyMetrics.push({...b,date:d}); });
+  state.bodyMetrics.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  Object.keys(hs).forEach(r=>{ const d=fix(r); state.habits[d]={...hs[r],...(state.habits[d]||{})}; });
 
-      // Merge body metrics: same approach as sessions
-      const localBody = state.bodyMetrics||[];
-      const sheetBody = json.bodyMetrics||[];
-      sheetBody.forEach(sb => {
-        const exists = localBody.some(lb => lb.date===sb.date);
-        if (!exists) localBody.push(sb);
-      });
-      state.bodyMetrics = localBody.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-
-      // Sheets wins for xp, goals, badges (single values)
-      if(json.xp) state.xp = Math.max(state.xp, json.xp);
-      if(json.goals) state.goals = json.goals;
-      if(json.badges) state.badges = [...new Set([...state.badges,...(json.badges||[])])];
-
-      saveState(); renderAll();
-      setSyncStatus('synced','Synced · '+new Date().toLocaleTimeString());
-    }
-  } catch(e) { setSyncStatus('error','Could not load'); }
+  if(json.xp) state.xp=Math.max(state.xp,json.xp);
+  if(json.goals&&Object.keys(json.goals).length&&!outbox.some(o=>o.key==='goals')) state.goals=json.goals;
+  state.badges=[...new Set([...state.badges,...(json.badges||[])])];
+}
+async function loadFromSheet(){
+  if(!scriptUrl||loading) return false;
+  loading=true; await flush();
+  const waiting=outbox.length;
+  if(!waiting) setSyncStatus('syncing','Loading...');
+  try{
+    const json=await (await fetch(scriptUrl+'?action=loadAll')).json();
+    if(!json.success) throw new Error('sheet');
+    mergeSheet(json); saveState(); renderAll(); lastLoad=Date.now();
+    if(!outbox.length) setSyncStatus('synced','Synced · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+    return true;
+  }catch(e){ setSyncStatus('error',outbox.length?`Saved on this phone · ${outbox.length} waiting to sync`:'Offline · saved on this phone'); return false; }
+  finally{ loading=false; }
 }
 
 async function saveScriptUrl() {
@@ -638,14 +636,25 @@ async function saveScriptUrl() {
   await loadFromSheet();
 }
 
-async function syncNow() { await loadFromSheet(); showStatus('settingsStatus','✅ Synced!','success'); }
+async function syncNow() { const ok=await loadFromSheet(); showStatus('settingsStatus',ok?'✅ Synced!':'Could not reach the Sheet. Your data is safe on this phone.',ok?'success':'error'); }
 
 // ═══ LEVELS ═══
-const LEVELS=[{name:'Rookie',min:0},{name:'Grinder',min:500},{name:'Athlete',min:1500},{name:'Beast Mode',min:3500},{name:'Shredded 🏆',min:7000}];
-function getLevel(xp){ for(let i=LEVELS.length-1;i>=0;i--){ if(xp>=LEVELS[i].min) return{...LEVELS[i],index:i+1}; } return{...LEVELS[0],index:1}; }
+const LEVELS_2026=[{name:'Rookie',min:0},{name:'Grinder',min:500},{name:'Athlete',min:1500},{name:'Beast Mode',min:3500},{name:'Shredded 🏆',min:7000}];
+const LEVELS_YEAR=[{name:'Rookie',min:0},{name:'Grinder',min:2000},{name:'Athlete',min:6000},{name:'Contender',min:13000},{name:'Beast Mode',min:23000},{name:'Elite',min:35000},{name:'Shredded 🏆',min:45000}];
+const thisYear=()=>new Date().getFullYear();
+const inYear=(d,y)=>(d||'').startsWith(y+'-');
+// From 2027 the level is worked out from that year's log, so every year starts at zero with nothing deleted.
+function yearXP(y){
+  if(y<=2026) return state.xp;
+  let xp=state.sessions.filter(x=>inYear(x.date,y)).length*100+state.bodyMetrics.filter(x=>inYear(x.date,y)).length*30;
+  Object.keys(state.habits).filter(d=>inYear(d,y)).forEach(d=>CHECKS.forEach(c=>{ const p=points(c.key,state.habits[d]); if(p!==null) xp+=5+15*p; }));
+  return Math.round(xp);
+}
+function getLevel(xp,L){ for(let i=L.length-1;i>=0;i--){ if(xp>=L[i].min) return{...L[i],index:i+1}; } return{...L[0],index:1}; }
 
 function updateLevelUI(){
-  const xp=state.xp, lv=getLevel(xp), nextLv=LEVELS[lv.index];
+  const y=thisYear(), L=y<=2026?LEVELS_2026:LEVELS_YEAR, xp=yearXP(y), lv=getLevel(xp,L), nextLv=L[lv.index];
+  document.getElementById('xpYear').textContent='in '+y;
   const pct=nextLv?((xp-lv.min)/(nextLv.min-lv.min))*100:100;
   document.getElementById('levelName').textContent=`Lv ${lv.index} — ${lv.name}`;
   document.getElementById('currentXP').textContent=xp;
@@ -658,7 +667,7 @@ function updateLevelUI(){
 async function addXP(amount, reason) {
   state.xp+=amount; saveState(); showToast(`+${amount} XP · ${reason}`);
   checkBadges(); updateLevelUI();
-  await apiCall('saveState',{key:'xp',value:String(state.xp)});
+  apiCall('saveState',{key:'xp',value:String(state.xp)},'xp');
 }
 
 // ═══ BADGES ═══
@@ -674,7 +683,7 @@ const BADGE_DEFS=[
 function checkBadges(){
   let n=false;
   BADGE_DEFS.forEach(b=>{ if(!state.badges.includes(b.id)&&b.check(state)){ state.badges.push(b.id); showToast(`🏅 Badge: ${b.name}!`); n=true; }});
-  if(n){ saveState(); apiCall('saveState',{key:'badges',value:JSON.stringify(state.badges)}); }
+  if(n){ saveState(); apiCall('saveState',{key:'badges',value:JSON.stringify(state.badges)},'badges'); }
   renderBadges();
 }
 
@@ -687,57 +696,72 @@ function renderBadges(){
 
 // ═══ STREAK ═══
 function calcStreak(s){
-  const s2=s||state, dates=[...new Set(s2.sessions.map(x=>x.date))].sort().reverse();
-  if(!dates.length) return 0;
-  const today=todayKey(), yest=new Date(Date.now()-86400000).toISOString().split('T')[0];
-  if(dates[0]!==today&&dates[0]!==yest) return 0;
-  let streak=1;
-  for(let i=1;i<dates.length;i++){
-    if((new Date(dates[i-1])-new Date(dates[i]))<=86400000*1.5) streak++; else break;
-  }
-  return streak;
+  const dates=new Set((s||state).sessions.map(x=>x.date));
+  let d=todayKey(), n=0; if(!dates.has(d)) d=addDays(d,-1);
+  while(dates.has(d)){ n++; d=addDays(d,-1); }
+  return n;
 }
-
 function sugarStreak(s){
-  const s2=s||state, keys=Object.keys(s2.habits).sort().reverse();
-  let streak=0;
-  for(const k of keys){ if(s2.habits[k]?.sugar) streak++; else break; }
-  return streak;
+  const H=(s||state).habits; let d=todayKey(), n=0;
+  if(points('sugar',H[d])===null) d=addDays(d,-1);
+  while(points('sugar',H[d])===1){ n++; d=addDays(d,-1); }
+  return n;
 }
 
-// ═══ HABITS ═══
-async function toggleHabit(key){
-  const today=todayKey();
-  if(!state.habits[today]) state.habits[today]={};
-  const wasOn=state.habits[today][key];
-  state.habits[today][key]=!wasOn;
-  const xpMap={sugar:50,water:25,sleep:25,active:30};
-  if(!wasOn){ state.xp+=xpMap[key]||20; showToast(`+${xpMap[key]} XP`); }
-  else state.xp=Math.max(0,state.xp-(xpMap[key]||20));
-  saveState(); renderHabits(); updateDisciplineScore(); updateLevelUI(); checkBadges();
-  await apiCall('logHabit',{date:today,habit:key,value:!wasOn,xp:xpMap[key]||20});
-  await apiCall('saveState',{key:'xp',value:String(state.xp)});
+// ═══ DAILY CHECK-IN ═══
+const CHECKS=[
+  {key:'sleep',label:'😴 Sleep last night (hours)',opts:[[5,'≤5'],[6,'6'],[6.5,'6.5'],[7,'7'],[7.5,'7.5'],[8,'8'],[9,'9+']],show:v=>v+'h',full:v=>v>=7,half:v=>v>=6},
+  {key:'sugar',label:'🍬 Added sugar',opts:[[0,'None'],[1,'Little'],[2,'Some'],[3,'A lot']],show:v=>['None','A little','Some','A lot','Too much'][Math.round(v)],full:v=>v===0,half:v=>v===1},
+  {key:'water',label:'💧 Water (litres)',opts:[[0.5,'≤½'],[1,'1'],[1.5,'1.5'],[2,'2'],[2.5,'2.5'],[3,'3+']],show:v=>v+'L',full:v=>v>=2,half:v=>v>=1},
+  {key:'scroll',label:'📱 Scrolling (hours)',opts:[[0.5,'<1'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5+']],show:v=>v+'h',full:v=>v<=1,half:v=>v<=2}
+];
+// 1 hit, 0.5 close, 0 missed, null not logged. Falls back to the old on/off habits from October.
+function points(key,h){
+  if(!h) return null;
+  const v=h['sl_'+key], c=CHECKS.find(c=>c.key===key);
+  if(v===undefined||v===null) return h[key]===undefined?null:h[key]?1:0;
+  return c.full(v)?1:c.half(v)?0.5:0;
 }
-
-function renderHabits(){
-  const h=state.habits[todayKey()]||{};
-  ['sugar','water','sleep','active'].forEach(k=>{
-    document.getElementById(`hab-${k}`).className='habit-toggle'+(h[k]?' done':'');
-    document.getElementById(`hc-${k}`).textContent=h[k]?'✓':'○';
-  });
+const logged=d=>CHECKS.filter(c=>points(c.key,state.habits[d])!==null).length;
+let checkinBack=0;
+const checkinDay=()=>addDays(todayKey(),-checkinBack);
+function setCheckinDay(n){ checkinBack=n; renderCheckin(); }
+function setCheck(key,val){
+  const d=checkinDay(), h=state.habits[d]||(state.habits[d]={});
+  h['sl_'+key]=h['sl_'+key]===val?null:val; // tapping the chosen value again clears it
+  saveState(); checkBadges(); renderCheckin(); renderWeekDays(); updateLevelUI(); updateDisciplineScore();
+  const g=k=>h['sl_'+k]??null;
+  apiCall('logSliders',{date:d,sleep:g('sleep'),scroll:g('scroll'),water:g('water'),sugar:g('sugar')},'sliders-'+d);
 }
-
+function renderCheckin(){
+  const d=checkinDay(), h=state.habits[d]||{}, n=logged(d);
+  document.getElementById('ciToday').setAttribute('aria-pressed',checkinBack===0);
+  document.getElementById('ciYest').setAttribute('aria-pressed',checkinBack===1);
+  document.getElementById('ciNote').textContent=n===4?'All 4 logged ✓':`${n} of 4 logged`;
+  document.getElementById('checkin').innerHTML=CHECKS.map(c=>{
+    const v=h['sl_'+c.key]??null, p=points(c.key,h);
+    const near=v===null?null:c.opts.reduce((a,o)=>Math.abs(o[0]-v)<Math.abs(a-v)?o[0]:a,c.opts[0][0]);
+    const cls=p===null?'':p===1?'hit':p?'part':'miss';
+    return `<div class="ci-row"><div class="ci-head"><span>${c.label}</span><span class="ci-val ${cls}">${v===null?'Not logged':c.show(v)}</span></div>
+      <div class="ci-opts">${c.opts.map(o=>`<button aria-pressed="${o[0]===near}" aria-label="${c.label.slice(3)} ${c.show(o[0])}" onclick="setCheck('${c.key}',${o[0]===near?v:o[0]})">${o[1]}</button>`).join('')}</div></div>`;
+  }).join('');
+  renderNudge();
+}
+function renderNudge(){
+  const t=todayKey(), y=addDays(t,-1), H=state.habits, el=document.getElementById('nudge');
+  const belly=[...state.bodyMetrics].reverse().find(m=>m.belly), age=belly?dayDiff(belly.date,t):null;
+  let m='';
+  if(!logged(y)) m='Yesterday isn’t logged. Tap Yesterday and fill it in, it takes 10 seconds.';
+  else if(points('sugar',H[y])<1&&points('sugar',H[t])===null) m='Sugar slipped yesterday. Don’t miss twice.';
+  else if(age===null||age>=14) m=`${age===null?'No belly measurement yet':`Belly last measured ${age} days ago`}. Log it in Progress, it’s the number that shows recomp.`;
+  else if(sugarStreak()>=2) m=`${sugarStreak()} days without sugar. Keep it going.`;
+  el.textContent=m; el.style.display=m?'block':'none';
+}
 function updateDisciplineScore(){
-  const h=state.habits[todayKey()]||{};
-  const sleep=h.sl_sleep??0, water=h.sl_water??0, scroll=h.sl_scroll??6, sugar=h.sl_sugar??4;
-  // Score each slider: sleep ≥7h=1, water ≥2L=1, scroll ≤2h=1, sugar=0=1
-  const sleepOk=sleep>=7?1:sleep>=6?0.5:0;
-  const waterOk=water>=2?1:water>=1?0.5:0;
-  const scrollOk=scroll<=1?1:scroll<=2?0.5:0;
-  const sugarOk=sugar===0?1:sugar===1?0.5:0;
-  const hadSession=state.sessions.some(s=>s.date===todayKey())?1:0;
-  const total=Math.round(((sleepOk+waterOk+scrollOk+sugarOk+hadSession)/5)*10);
-  document.getElementById('scoreDisc').textContent=total+'/10';
+  const t=todayKey(), h=state.habits[t], did=state.sessions.some(s=>s.date===t);
+  if(!logged(t)&&!did){ document.getElementById('scoreDisc').textContent='—'; return; }
+  const sum=CHECKS.reduce((a,c)=>a+(points(c.key,h)||0),0)+(did?1:0);
+  document.getElementById('scoreDisc').textContent=sum*2+'/10';
 }
 
 // ═══ WEEKLY ═══
@@ -753,24 +777,22 @@ function sessionEmoji(types){
   if(types.includes('Sauna')) return '🧖';
   return '💪';
 }
+const isRun=s=>s.cardioType==='Run'||(s.types||[]).includes('Run');
 function renderWeekDays(){
-  const today=new Date(), days=[];
-  // Build a map of date → sessions for this week
-  const weekMap={};
-  for(let i=6;i>=0;i--){ const d=new Date(today); d.setDate(today.getDate()-i); days.push(d); weekMap[localDateStr(d)]=[]; }
-  state.sessions.forEach(s=>{ if(s.date && weekMap[s.date]) weekMap[s.date].push(s); });
-  document.getElementById('weekDays').innerHTML=days.map(d=>{
-    const iso=localDateStr(d), isToday=iso===todayKey(), daySessions=weekMap[iso]||[], has=daySessions.length>0;
-    // Show emoji for first session type, or + count if multiple
-    const emoji = has ? sessionEmoji(daySessions[0].types||[daySessions[0].type]) : '';
-    const badge = has && daySessions.length>1 ? `<div class="week-multi">×${daySessions.length}</div>` : '';
-    return `<div class="week-day">
-      <div class="week-day-label">${['S','M','T','W','T','F','S'][d.getDay()]}</div>
-      <div class="week-day-dot ${isToday?'today':has?'active':''}" title="${has?daySessions.map(s=>s.type).join(', '):''}">${emoji}</div>
-      ${badge}
-    </div>`;
+  const t=todayKey(), dow=(new Date(t+'T12:00:00').getDay()+6)%7, days=[0,1,2,3,4,5,6].map(i=>addDays(t,i-dow));
+  const on=d=>state.sessions.filter(s=>s.date===d);
+  document.getElementById('weekDays').innerHTML=days.map((d,i)=>{
+    const S=on(d);
+    return `<div class="week-day"><div class="week-day-label">${'MTWTFSS'[i]}</div>
+      <div class="week-day-dot ${S.length?'active':''} ${d===t?'today':''}">${S.length?(isRun(S[0])?'🏃':sessionEmoji(S[0].types)):''}</div>
+      ${S.length>1?`<div class="week-multi">×${S.length}</div>`:''}</div>`;
   }).join('');
-  document.getElementById('scoreWeek').textContent=days.filter(d=>(weekMap[localDateStr(d)]||[]).length>0).length;
+  const cnt=f=>days.filter(f).length, G=state.goals;
+  const rows=[['Gym',cnt(d=>on(d).some(s=>(s.types||[]).includes('Gym'))),G.gym??4],['Runs',cnt(d=>on(d).some(isRun)),G.runs??2],['Check-ins',cnt(d=>logged(d)===4),7]].filter(r=>r[2]>0);
+  document.getElementById('weekTargets').innerHTML=rows.map(([l,n,g])=>`<div class="tgt"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div><span>${n}/${g}</span></div>`).join('');
+  document.getElementById('scoreWeek').textContent=cnt(d=>on(d).length);
+  const y=thisYear(), left=dayDiff(t,'2027-01-01');
+  document.getElementById('yearNote').textContent=left>0?`2027 starts in ${left} day${left===1?'':'s'}`:`Day ${dayDiff(y+'-01-01',t)+1} of ${dayDiff(y+'-01-01',(y+1)+'-01-01')}`;
 }
 
 // ═══ RECENT ACTIVITY ═══
@@ -783,7 +805,7 @@ function renderRecentActivity(){
     <div class="activity-item">
       <div class="activity-icon">${s.types?.includes('Gym')?'🏋️':s.types?.includes('Cardio')?'❤️':s.types?.includes('Badminton')?'🏸':s.types?.includes('Pickleball')?'🥒':s.types?.includes('Sauna')?'🧖':icons[s.type]||'💪'}</div>
       <div class="activity-info">
-        <div class="activity-title">${s.type}${s.muscles?.length?' · '+s.muscles.join(', '):''}${s.cardioType?' · '+s.cardioType:''}${s.pushups?' · '+s.pushups+' push-ups':''}</div>
+        <div class="activity-title">${s.type}${s.muscles?.length?' · '+s.muscles.join(', '):''}${s.cardioType?' · '+esc(s.cardioType):''}${s.pushups?' · '+s.pushups+' push-ups':''}</div>
         <div class="activity-meta">${getDayName(s.date)}, ${formatDate(s.date)}${s.feel?' · '+['😩','😐','😊','💪','🔥'][s.feel-1]:''}</div>
       </div>
       <div class="activity-xp">+100 XP</div>
@@ -931,7 +953,7 @@ function toggleExChip(el, name){
 }
 
 function addCustomExercise(){
-  const val=document.getElementById('customExInput').value.trim();
+  const val=document.getElementById('customExInput').value.trim().replace(/'/g,'’').replace(/["<>&]/g,'');
   if(!val) return;
   // Save to custom library for each selected muscle group
   const muscles=[...selectedMuscles];
@@ -957,11 +979,12 @@ function confirmExercises(){
   document.getElementById('addMoreBtn').style.display='block';
 }
 
+const topSet=e=>e.sets.reduce((a,b)=>(b.weight||0)>(a.weight||0)||((b.weight||0)===(a.weight||0)&&b.reps>a.reps)?b:a);
 function renderExerciseBlock(name){
   const id='ex_'+name.replace(/\s+/g,'_');
   // Find prev best
   const prev=state.sessions.filter(s=>s.exercises).flatMap(s=>s.exercises).filter(e=>e.name===name).pop();
-  const prevHtml=prev?.sets?.length?`Last: <span>${Math.max(...prev.sets.map(s=>s.weight||0))}kg × ${prev.sets[0].reps} reps</span> · ${formatDate(prev.date)}`:'First time 🆕';
+  const prevHtml=prev?.sets?.length?`Last: <span>${topSet(prev).weight}kg × ${topSet(prev).reps} reps</span> · ${formatDate(prev.date)}`:'First time 🆕';
   const div=document.createElement('div');
   div.className='exercise-block'; div.id=id;
   div.innerHTML=`
@@ -1007,12 +1030,17 @@ function collectExercises(){
     if(!block) return null;
     const sets=Array.from(block.querySelectorAll('.sets-row')).map(row=>{
       const inputs=row.querySelectorAll('.set-input');
-      return{weight:parseFloat(inputs[0].value)||0,reps:parseInt(inputs[1].value)||0,rir:parseInt(inputs[2].value)||''};
+      return{weight:parseFloat(inputs[0].value)||0,reps:parseInt(inputs[1].value)||0,rir:inputs[2].value===''?'':parseInt(inputs[2].value)};
     }).filter(s=>s.weight||s.reps);
-    return{name:e.name,sets,date:todayKey()};
+    return{name:e.name,sets,date:todayKey()}; // the day it was typed in: sheetShift() relies on this
   }).filter(Boolean);
 }
 
+// The Sheet has no cardio columns, so the details travel at the front of the notes
+function sheetNotes(s){
+  const c=s.cardioDetails||{}, u={duration:'min',speed:'km/h',incline:'% incline',distance:'km',pace:'min/km',rounds:'rounds'};
+  return [s.cardioType,...Object.keys(u).filter(k=>c[k]).map(k=>c[k]+(k==='incline'?'':' ')+u[k]),s.pushups?s.pushups+' push-ups':'',s.notes].filter(Boolean).join(' · ');
+}
 async function logWorkout(){
   if(!selectedTypes.size){ showStatus('workoutStatus','Pick at least one session type.','error'); return; }
   const hasGym = selectedTypes.has('Gym');
@@ -1048,10 +1076,10 @@ async function logWorkout(){
   document.getElementById('pushupsCount').value='';
   document.getElementById('workoutNotes').value='';
   initDatePicker();
-  renderRecentActivity(); renderWeekDays(); updateDisciplineScore(); renderSliders();
+  state.sessions.sort((a,b)=>(a.date||'').localeCompare(b.date||'')); saveState(); renderAll();
   showStatus('workoutStatus','✅ Session logged! +100 XP','success');
-  await addXP(100, typeLabel);
-  await apiCall('logSession',session);
+  apiCall('logSession',{...session,notes:sheetNotes(session)});
+  addXP(100, typeLabel);
 }
 
 // ═══ BODY ═══
@@ -1065,17 +1093,17 @@ async function logBodyMetrics(){
   state.bodyMetrics.push(entry); saveState();
   ['inp-weight','inp-belly','inp-chest','inp-arms'].forEach(id=>document.getElementById(id).value='');
   renderMetricCards(); showStatus('bodyStatus','✅ Saved! +30 XP','success');
-  await addXP(30,'Body measurements');
-  await apiCall('logBody',entry);
+  apiCall('logBody',entry);
+  addXP(30,'Body measurements'); renderGoalProgress(); renderNudge();
 }
 
 function renderMetricCards(){
   const el=document.getElementById('metricCards');
   if(!state.bodyMetrics.length){ el.innerHTML='<div style="color:var(--muted);font-size:13px;grid-column:1/-1;">Log your starting point above.</div>'; return; }
-  const first=state.bodyMetrics[0], latest=state.bodyMetrics[state.bodyMetrics.length-1];
+  const first={}, latest={}; state.bodyMetrics.forEach(m=>['weight','belly','chest','arms'].forEach(k=>{ if(m[k]){ first[k]??=m[k]; latest[k]=m[k]; } }));
   const keys=[{key:'weight',label:'Weight',unit:'kg',lower:true},{key:'belly',label:'Belly',unit:'cm',lower:true},{key:'chest',label:'Chest',unit:'cm',lower:false},{key:'arms',label:'Arms',unit:'cm',lower:false}];
   el.innerHTML=keys.map(k=>{
-    const val=latest[k.key], start=first[k.key];
+    const val=latest[k.key]??null, start=first[k.key]??null;
     let delta='',dc='neutral';
     if(val!==null&&start!==null&&val!==start){ const diff=(val-start).toFixed(1); delta=(diff>0?'+':'')+diff+' '+k.unit; dc=(k.lower?diff<0:diff>0)?'down':'up'; }
     return`<div class="metric-card"><div class="metric-label">${k.label}</div><div class="metric-val">${val!==null?val:'—'}<span class="metric-unit">${val!==null?' '+k.unit:''}</span></div><div class="metric-delta ${dc}">${delta||(start?'No change':'No data')}</div></div>`;
@@ -1085,7 +1113,7 @@ function renderMetricCards(){
 function renderGoalProgress(){
   const el=document.getElementById('goalProgress');
   if(!state.goals.weight&&!state.goals.belly){ el.innerHTML='<div style="color:var(--muted);font-size:13px;">Set your goals below.</div>'; return; }
-  const latest=state.bodyMetrics[state.bodyMetrics.length-1]||{};
+  const latest={}; state.bodyMetrics.forEach(m=>['weight','belly'].forEach(k=>{ if(m[k]) latest[k]=m[k]; }));
   const rows=[];
   if(state.goals.weight&&latest.weight) rows.push({label:'Weight goal',current:latest.weight+'kg',target:state.goals.weight+'kg',done:latest.weight<=state.goals.weight});
   if(state.goals.belly&&latest.belly) rows.push({label:'Belly goal',current:latest.belly+'cm',target:state.goals.belly+'cm',done:latest.belly<=state.goals.belly});
@@ -1102,49 +1130,67 @@ function switchProgressTab(tab,el){
   if(tab==='body'){ renderMetricCards(); renderGoalProgress(); }
 }
 
+let viewYear=null;
+function setYear(y){ viewYear=y; renderActivityTab(); }
 function renderActivityTab(){
-  document.getElementById('totalSessions').textContent=state.sessions.length;
-  document.getElementById('totalXPEarned').textContent=state.xp;
-  document.getElementById('activeDays').textContent=new Set(state.sessions.map(s=>s.date)).size;
+  const years=[...new Set([thisYear(),...state.sessions.map(s=>+(s.date||'').slice(0,4)).filter(Boolean)])].sort((a,b)=>b-a);
+  const y=years.includes(viewYear)?viewYear:years[0], S=state.sessions.filter(s=>inYear(s.date,y));
+  document.getElementById('yearTabs').innerHTML=years.length>1?years.map(v=>`<div class="tab ${v===y?'active':''}" onclick="setYear(${v})">${v}</div>`).join(''):'';
+  document.getElementById('totalSessions').textContent=S.length;
+  document.getElementById('totalXPEarned').textContent=yearXP(y);
+  document.getElementById('activeDays').textContent=new Set(S.map(s=>s.date)).size;
+  renderRecap(y,S);
   const icons={Gym:'🏋️',Run:'🏃',Walk:'🚶',Cardio:'❤️',HIIT:'⚡',Badminton:'🏸',Pickleball:'🥒',Sauna:'🧖'};
   const feels=['😩','😐','😊','💪','🔥'];
   const el=document.getElementById('allSessions');
-  if(!state.sessions.length){ el.innerHTML='<div class="empty"><span class="empty-icon">📊</span>No sessions yet.</div>'; return; }
-  el.innerHTML=[...state.sessions].reverse().map(s=>{
+  if(!S.length){ el.innerHTML='<div class="empty"><span class="empty-icon">📊</span>No sessions yet.</div>'; return; }
+  el.innerHTML=[...S].reverse().map(s=>{
     const tags=s.muscles?.length?s.muscles.map(m=>`<span class="stag">${m}</span>`).join(''):'';
     const ex=s.exercises?.length?s.exercises.map(e=>`<span class="stag green">${e.name}</span>`).join(''):'';
     return`<div class="session-card"><div class="session-header"><div class="session-type">${icons[s.type]||'💪'} ${s.type}</div><div class="session-date">${getDayName(s.date)} ${formatDate(s.date)}</div></div>${tags?`<div class="session-tags">${tags}</div>`:''}${ex?`<div class="session-tags">${ex}</div>`:''}${s.feel?`<div class="session-feel">${feels[s.feel-1]} Felt ${['Rough','OK','Good','Strong','Like a Beast'][s.feel-1]}</div>`:''}</div>`;
   }).join('');
 }
 
+function renderRecap(y,S){
+  const tally={}, lifts={}, by={};
+  S.forEach(s=>{ (s.muscles||[]).forEach(m=>tally[m]=(tally[m]||0)+1); by[s.date.slice(5,7)]=(by[s.date.slice(5,7)]||0)+1;
+    (s.exercises||[]).forEach(e=>{ if(!e.sets?.length) return; const w=topSet(e).weight; if(!w) return; const l=lifts[e.name]||(lifts[e.name]={first:w,best:w,n:0}); l.n++; l.best=Math.max(l.best,w); }); });
+  const M=Object.entries(tally).sort((a,b)=>b[1]-a[1]), up=Object.entries(lifts).filter(([,l])=>l.n>1&&l.best>l.first).sort((a,b)=>(b[1].best/b[1].first)-(a[1].best/a[1].first))[0];
+  const W=state.bodyMetrics.filter(m=>inYear(m.date,y)&&m.weight), mo=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  const days=Object.keys(state.habits).filter(d=>inYear(d,y)&&logged(d)).length, rows=[];
+  if(mo) rows.push(['Best month',new Date(y+'-'+mo[0]+'-15').toLocaleDateString('en-AU',{month:'long'})+', '+mo[1]+' sessions']);
+  if(M.length) rows.push(['Most trained',M[0][0]+', '+M[0][1]+'×']);
+  if(M.length>1) rows.push(['Least trained',M[M.length-1][0]+', '+M[M.length-1][1]+'×']);
+  if(up) rows.push(['Biggest jump',esc(up[0])+' '+up[1].first+' → '+up[1].best+'kg']);
+  if(W.length>1) rows.push(['Weight',W[0].weight+' → '+W[W.length-1].weight+'kg']);
+  rows.push(['Days checked in',days]);
+  document.getElementById('recap').innerHTML=`<div class="card-head" style="margin-bottom:8px"><div class="card-title">${y} recap</div></div>`+rows.map(r=>`<div class="recap-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+}
+
 function renderHabitsTab(){
-  const sugar=Object.values(state.habits).filter(h=>h.sugar).length;
-  const ss=sugarStreak(), allDays=Object.keys(state.habits);
-  const avg=allDays.length?Math.round(allDays.reduce((sum,d)=>sum+['sugar','water','sleep','active'].filter(k=>state.habits[d][k]).length,0)/allDays.length*2.5):0;
-  document.getElementById('sugarStreak').textContent=ss;
-  document.getElementById('sugarTotal').textContent=sugar;
-  document.getElementById('avgDisc').textContent=avg?avg+'/10':'—';
-  const days=[];
-  for(let i=13;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().split('T')[0]); }
-  document.getElementById('habitHistory').innerHTML=days.map(iso=>{
-    const h=state.habits[iso]||{};
-    const score=['sugar','water','sleep','active'].filter(k=>h[k]).length;
-    return`<div class="habit-hist-row"><div class="habit-hist-date">${getDayName(iso)}<br>${formatDate(iso)}</div><div class="habit-hist-icons">${[h.sugar?'🚫':'🍬',h.water?'💧':'🏜️',h.sleep?'😴':'😵',h.active?'⚡':'💤'].join(' ')}</div><div class="habit-hist-score" style="color:${score>=3?'var(--green)':score>=2?'var(--gold)':'var(--red)'};">${score}/4</div></div>`;
+  const H=state.habits, days=Object.keys(H).filter(logged), avgOf=d=>{ const p=CHECKS.map(c=>points(c.key,H[d])).filter(p=>p!==null); return p.reduce((a,b)=>a+b,0)/p.length*10; };
+  document.getElementById('sugarStreak').textContent=sugarStreak();
+  document.getElementById('sugarTotal').textContent=days.filter(d=>points('sugar',H[d])===1).length;
+  document.getElementById('avgDisc').textContent=days.length?Math.round(days.reduce((a,d)=>a+avgOf(d),0)/days.length)+'/10':'—';
+  document.getElementById('habitHistory').innerHTML=[...Array(14)].map((_,i)=>addDays(todayKey(),-i)).map(d=>{
+    const h=H[d]||{}, n=logged(d), hits=CHECKS.filter(c=>points(c.key,h)===1).length;
+    const cells=CHECKS.map(c=>{ const p=points(c.key,h), v=h['sl_'+c.key]; return `<span style="opacity:${p===null?.35:1};color:${p===null?'inherit':p===1?'#3f7a3c':p?'#8a5a2c':'#b03f3f'}">${c.label.slice(0,2)} ${p===null?'–':v==null?(p?'✓':'✕'):c.show(v)}</span>`; }).join('');
+    return `<div class="habit-hist-row"><div class="habit-hist-date">${getDayName(d)}<br>${formatDate(d)}</div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:12px;font-weight:600">${cells}</div><div class="habit-hist-score">${n?hits+'/4':'–'}</div></div>`;
   }).join('');
 }
 
 // ═══ GOALS ═══
 async function saveGoals(){
-  state.goals={weight:parseFloat(document.getElementById('goal-weight').value)||null,belly:parseFloat(document.getElementById('goal-belly').value)||null,sessions:parseInt(document.getElementById('goal-sessions').value)||null};
-  saveState(); updateGoalDisplay();
+  state.goals={...state.goals,weight:parseFloat(document.getElementById('goal-weight').value)||null,belly:parseFloat(document.getElementById('goal-belly').value)||null,gym:parseInt(document.getElementById('goal-gym').value)||4,runs:document.getElementById('goal-runs').value===''?2:parseInt(document.getElementById('goal-runs').value)};
+  saveState(); updateGoalDisplay(); renderWeekDays();
   showStatus('settingsStatus','✅ Goals saved!','success');
-  await apiCall('saveState',{key:'goals',value:JSON.stringify(state.goals)});
+  await apiCall('saveState',{key:'goals',value:JSON.stringify(state.goals)},'goals');
 }
 
 function updateGoalDisplay(){
   document.getElementById('goalWeightDisplay').textContent=state.goals.weight?state.goals.weight+' kg':'Not set';
   document.getElementById('goalBellyDisplay').textContent=state.goals.belly?state.goals.belly+' cm':'Not set';
-  document.getElementById('goalSessionsDisplay').textContent=state.goals.sessions?state.goals.sessions+'x / week':'Not set';
+  document.getElementById('goalSessionsDisplay').textContent=`${state.goals.gym??4} gym · ${state.goals.runs??2} runs`;
 }
 
 // ═══ NAV ═══
@@ -1158,6 +1204,7 @@ function showScreen(name,el){
 }
 
 // ═══ UTILS ═══
+function esc(t){ return String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'); }
 function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
 function showStatus(id,msg,type){ const el=document.getElementById(id); el.className='status '+type; el.textContent=msg; setTimeout(()=>{el.className='status';},4000); }
 
@@ -1169,66 +1216,21 @@ function exportData(){
   const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='stay-disciplined-'+todayKey()+'.csv'; a.click();
 }
 
-function clearConfirm(){ if(confirm('Reset all data?')){ localStorage.removeItem(SK); location.reload(); } }
-
-// ═══ SLIDERS ═══
-const SUGAR_LABELS=['None','A little','Some','A lot','Too much'];
-function updateSlider(key, val){
-  const today=todayKey();
-  if(!state.habits[today]) state.habits[today]={};
-  state.habits[today]['sl_'+key]=parseFloat(val);
-  saveState();
-  refreshSliderUI(key, parseFloat(val));
-  // Debounce sync to Sheets — only fires 1s after user stops sliding
-  clearTimeout(updateSlider._t);
-  updateSlider._t=setTimeout(()=>{
-    const h=state.habits[today];
-    apiCall('logSliders',{date:today,sleep:h.sl_sleep??null,scroll:h.sl_scroll??null,water:h.sl_water??null,sugar:h.sl_sugar??null});
-  },1000);
-}
-function refreshSliderUI(key, val){
-  const el=document.getElementById('sl-'+key);
-  if(!el) return;
-  let display='', max=parseFloat(el.max), pct=Math.round((val/max)*100)+'%';
-  el.style.setProperty('--pct', pct);
-  if(key==='sleep') display=val+'h';
-  else if(key==='scroll') display=val+'h';
-  else if(key==='water') display=val+'L';
-  else if(key==='sugar') display=SUGAR_LABELS[Math.round(val)]||'None';
-  document.getElementById('val-'+key).textContent=display;
-  el.value=val;
-}
-function renderSliders(){
-  const today=todayKey();
-  const h=state.habits[today]||{};
-  ['sleep','scroll','water','sugar'].forEach(key=>{
-    const saved=h['sl_'+key];
-    const val = (saved!==undefined) ? saved : (key==='sleep'?7:key==='water'?2:key==='scroll'?1:0);
-    refreshSliderUI(key, val);
-  });
-}
-
-function renderCountdown(){
-  const now=new Date();
-  const target=new Date('2026-12-31T23:59:59');
-  const start=new Date('2026-11-04T00:00:00'); // journey start
-  const msLeft=target-now;
-  const daysLeft=Math.max(0,Math.ceil(msLeft/(1000*60*60*24)));
-  const totalDays=Math.ceil((target-start)/(1000*60*60*24));
-  const elapsed=totalDays-daysLeft;
-  const pct=Math.min(100,Math.round((elapsed/totalDays)*100));
-  document.getElementById('countdownDays').textContent=daysLeft;
-  document.getElementById('countdownBar').style.width=pct+'%';
-  document.getElementById('countdownPct').textContent=pct+'% of the journey done · '+daysLeft+' days to go';
+function clearConfirm(){
+  const msg=!scriptUrl?'Sync is not set up, so this permanently deletes everything. Export a CSV first. Delete?'
+    :outbox.length?`${outbox.length} entries have not reached your Sheet yet and would be lost. Clear anyway?`
+    :'Clear this phone and reload everything from your Google Sheet?';
+  if(confirm(msg)){ localStorage.removeItem(SK); localStorage.removeItem(OUT_KEY); location.reload(); }
 }
 
 function renderAll(){
-  updateLevelUI(); renderWeekDays(); renderBadges(); renderCountdown(); renderSliders();
+  shownDay=todayKey();
+  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  updateLevelUI(); renderWeekDays(); renderBadges(); renderCheckin();
   renderRecentActivity(); updateDisciplineScore(); updateGoalDisplay();
   document.getElementById('scoreStreak').textContent=calcStreak();
-  if(state.goals.weight) document.getElementById('goal-weight').value=state.goals.weight;
-  if(state.goals.belly) document.getElementById('goal-belly').value=state.goals.belly;
-  if(state.goals.sessions) document.getElementById('goal-sessions').value=state.goals.sessions;
+  const G=state.goals;
+  [['weight',G.weight],['belly',G.belly],['gym',G.gym],['runs',G.runs]].forEach(([k,v])=>{ const el=document.getElementById('goal-'+k); if(v!=null&&document.activeElement!==el) el.value=v; });
 }
 
 // ═══ DATE PICKER ═══
@@ -1242,14 +1244,21 @@ function setToday(){
 }
 
 // ═══ INIT ═══
-async function init(){
-  loadState();
-  document.getElementById('todayDate').innerHTML=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  if(scriptUrl){ document.getElementById('syncSetupCard').classList.add('hidden'); await loadFromSheet(); }
+let shownDay=null;
+function init(){
+  loadState(); initDatePicker(); renderAll(); // show what is on the phone straight away, sync after
+  if(scriptUrl){ document.getElementById('syncSetupCard').classList.add('hidden'); loadFromSheet(); }
   else setSyncStatus('','Not synced · Set up in Goals tab');
-  initDatePicker();
-  renderAll();
 }
+// The app stays open for days on a phone, so roll over at midnight and catch up on return
+function wake(){
+  if(document.hidden) return;
+  if(shownDay!==todayKey()){ const el=document.getElementById('sessionDate'), was=el.value===shownDay; el.max=todayKey(); if(was) el.value=todayKey(); checkinBack=0; renderAll(); }
+  if(Date.now()-lastLoad>300000) loadFromSheet(); else if(outbox.length) flush();
+}
+document.addEventListener('visibilitychange',wake);
+window.addEventListener('online',flush);
+setInterval(()=>{ if(shownDay!==todayKey()) wake(); },30000);
 
 init();
 </script>
