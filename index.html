@@ -570,6 +570,14 @@ body{background:none;}
   <button type="button" class="btn-secondary" id="gdP" onclick="pauseGoal()"></button>
   <button type="button" class="btn-secondary" onclick="document.getElementById('goalDlg').close()">Cancel</button>
 </form></dialog>
+<dialog id="logDlg"><form onsubmit="saveLog(event)">
+  <div class="card-title" id="ldTitle"></div><p class="card-note" id="ldSub" style="margin:4px 0 14px"></p>
+  <div class="gb-row" id="ldQuick" style="margin-bottom:12px"></div>
+  <label><span id="ldUnit"></span><input type="number" id="ldN" inputmode="numeric" min="0" max="1440" required></label>
+  <label><span id="ldAsk"></span><input id="ldT" maxlength="60" list="ldList" autocomplete="off"></label><datalist id="ldList"></datalist>
+  <button class="btn-primary">Save</button>
+  <button type="button" class="btn-secondary" onclick="document.getElementById('logDlg').close()">Cancel</button>
+</form></dialog>
 <dialog id="sitDlg" style="text-align:center"><div class="card-title">Sit quiet</div><div class="breath"></div><div class="score-val" id="sitClock" style="font-size:48px;margin-bottom:16px"></div><button class="btn-secondary" onclick="endSit()">Stop</button></dialog>
 
 <script src="matter.min.js"></script>
@@ -692,6 +700,13 @@ function mergeSheet(json){
     const twin=e=>e.type===x.type&&e.date===x.date&&(x.notes||(x.exercises||[]).length)&&e.notes===x.notes&&JSON.stringify(e.exercises)===JSON.stringify(x.exercises);
     if(!extra.some(twin)&&!local.some(l=>twin({...l,notes:sheetNotes(l)}))) extra.push(x);
   });
+  if(state.backfill){
+    local.forEach((l,i)=>{ if(!used.has(i)&&l.date>=SEASON) apiCall('logSession',{...l,notes:sheetNotes(l)}); });
+    state.bodyMetrics.forEach(b=>{ if(b.date>=SEASON&&!(json.bodyMetrics||[]).some(x=>fix(x.date)===b.date)) apiCall('logBody',b); });
+    Object.keys(state.habits).forEach(d=>{ const h=state.habits[d], g=k=>h['sl_'+k]??null; if(d>=SEASON&&logged(d)) apiCall('logSliders',{date:d,sleep:g('sleep'),scroll:g('scroll'),water:g('water'),sugar:g('sugar')},'sliders-'+d); });
+    state.xp=(json.xp||0)+state.sessions.filter(x=>typeof x.ts==='number'&&x.date>=SEASON).length*100; apiCall('saveState',{key:'xp',value:String(state.xp)},'xp');
+    state.backfill=false;
+  }
   state.sessions=[...local,...extra].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
 
   const same=(a,b)=>['weight','belly','chest','arms'].every(k=>(a[k]||null)===(b[k]||null));
@@ -730,10 +745,10 @@ async function saveScriptUrl() {
   const val = document.getElementById('scriptUrlInput').value.trim();
   if (!val.startsWith('https://script.google.com')) { showStatus('settingsStatus','Paste the full Web App URL.','error'); return; }
   scriptUrl = val;
-  localStorage.setItem(URL_KEY, scriptUrl);
+  localStorage.setItem(URL_KEY, scriptUrl); state.backfill=true; saveState();
   document.getElementById('syncSetupCard').classList.add('hidden');
   showStatus('settingsStatus','✅ Connected!','success');
-  await loadFromSheet();
+  const ok=await loadFromSheet(); if(!ok) showStatus('settingsStatus','Saved, but the Sheet didn’t answer. Check the URL ends in /exec.','error');
 }
 
 async function syncNow() { const ok=await loadFromSheet(); showStatus('settingsStatus',ok?'✅ Synced!':'Could not reach the Sheet. Your data is safe on this phone.',ok?'success':'error'); }
@@ -869,12 +884,12 @@ function dayBlocks(d){
   CHECKS.forEach(c=>add('c'+c.key,c.label.split(' ')[0],points(c.key,state.habits[d])));
   active(d).forEach(g=>{ if(AUTO[g.id]) return; const v=val(d,g);
     if(g.k==='days'){ if(v) add(g.id,g.e,1); else if(tAt(g,d)>=7) add(g.id,g.e,null); }
-    else if(g.k==='mins'){ if(v) add(g.id,g.e,1); }
-    else if(v&&count(g,monthTo(d))>tAt(g,d)) add(g.id,g.e,0); });
+    else if(v) add(g.id+v,g.e,g.k==='mins'?1:count(g,monthTo(d))>tAt(g,d)?0:'n'); });
   const c=currentCh(); if(c&&!AUTO[c.g]&&c.g!=='sit'&&val(d,{id:c.g})) add(c.g,c.e,1);
   state.sessions.filter(s=>s.date===d).forEach((s,i)=>add('s'+i,isRun(s)?'🏃':sessionEmoji(s.types),1));
   const w=out.filter(b=>b.r===1).length, l=out.filter(b=>b.r===0).length;
-  return {out,open,w,l,won:w/((out.length+open)||1)>=0.6};
+  const n=out.filter(b=>b.r!=='n').length+open; // everything that counts
+  return {out,open,w,l,n,won:w/(n||1)>=0.6};
 }
 function renderSeason(){
   const t=todayKey(), y=thisYear(), a=seasonStart(y), n=dayDiff(a,y+'-12-31')+1; let W=0,Lo=0,run=0,h='';
@@ -904,7 +919,7 @@ function syncPile(rebuild){
   const set=(el,v)=>{ if(el.textContent!==String(v)){ el.textContent=v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); return true; } };
   const lost=D.l>+$('hl').textContent; set($('hw'),D.w); set($('hl'),D.l);
   $('ho').textContent=D.open?D.open+' still open':D.won?'Day won':'All logged';
-  levelTo=0.05+0.95*D.w/((D.out.length+D.open)||1);
+  levelTo=0.05+0.95*D.w/(D.n||1);
   sizePile();
   if(rebuild){ pile.forEach(b=>b.body&&M.Composite.remove(engine.world,b.body)); pile.clear(); queue.length=0; }
   pile.forEach((b,id)=>{ const n=want.get(id); if(!n||n.r!==b.r){ if(b.body) M.Composite.remove(engine.world,b.body); pile.delete(id); const q=queue.indexOf(b); if(q>=0) queue.splice(q,1); } });
@@ -991,6 +1006,25 @@ function setVal(d,id,v){
   L().d[d]={...(L().d[d]||{}),[id]:v,u:Date.now()}; if(!v) delete L().d[d][id];
   pushGoals(); updateLevelUI(); renderGoals(); renderSeason(); syncPile();
 }
+const note=(d,id)=>L().d[d]?.n?.[id]||'';
+let logging=null;
+function openLog(d,id){
+  const g=goals().find(g=>g.id===id), v=val(d,g), $=i=>document.getElementById(i), mins=g.k==='mins', past=[];
+  Object.keys(L().d).sort().reverse().forEach(x=>{ const t=note(x,id); if(t&&!past.includes(t)) past.push(t); });
+  logging={d,id}; const p=progress(g,monday(d)), day=d===todayKey()?'Today':getDayName(d)+' '+formatDate(d);
+  $('ldTitle').textContent=g.e+' '+g.n; $('ldSub').textContent=day+' · '+goalUnit(g,p);
+  $('ldQuick').innerHTML=(mins?[15,30,45,60]:[1,2,3]).map(n=>`<button type="button" class="gb" style="flex:1" onclick="document.getElementById('ldN').value=${mins?`(+document.getElementById('ldN').value||0)+${n}`:n}">${mins?'+':''}${n}</button>`).join('');
+  $('ldUnit').textContent=mins?'Minutes in total':'How many'; $('ldN').value=v||(mins?'':1);
+  $('ldAsk').textContent=id==='read'?'Which book? (optional)':id==='meals'?'What or where? (optional)':'Note (optional)';
+  $('ldT').value=note(d,id)||(id==='read'&&past[0]||''); $('ldList').innerHTML=past.slice(0,8).map(t=>`<option value="${esc(t)}">`).join('');
+  $('logDlg').showModal(); $('ldN').blur();
+}
+function saveLog(e){
+  e.preventDefault(); const {d,id}=logging, v=Math.round(+document.getElementById('ldN').value)||0, t=document.getElementById('ldT').value.trim(), g=goals().find(g=>g.id===id);
+  const day=L().d[d]=L().d[d]||{}; day.n={...(day.n||{})}; if(v&&t) day.n[id]=t; else delete day.n[id]; if(!Object.keys(day.n).length) delete day.n;
+  document.getElementById('logDlg').close(); setVal(d,id,v); if(d===checkinDay()) scrollTo({top:0,behavior:'smooth'});
+  showToast(v?g.e+' Logged':'Removed');
+}
 function goalUnit(g,p){ return g.k==='cap'?`${p.n} of ${p.t} this month`:g.k==='mins'?`${p.n} of ${p.t} min`:`${p.n} of ${p.t} this week`; }
 
 function renderGoalToday(){
@@ -1002,8 +1036,8 @@ function renderGoalToday(){
     let b;
     if(AUTO[g.id]) b=`<button class="gb ${v?'on':''}" disabled style="opacity:1">${v?'✓':'Auto'}</button>`;
     else if(g.k==='days') b=(g.m&&!v&&!checkinBack?`<button class="gb" onclick="startSit('${g.id}',${g.m})">▶ ${g.m}m</button>`:'')+`<button class="gb ${v?'on':''}" aria-pressed="${!!v}" aria-label="${esc(g.n)}" onclick="setVal('${d}','${g.id}',${v?0:1})">${v?'✓':'○'}</button>`;
-    else { const st=g.k==='mins'?15:1; b=`<button class="gb" aria-label="Less" ${v?'':'disabled'} onclick="setVal('${d}','${g.id}',${Math.max(0,v-st)})">−</button><button class="gb" aria-label="More" onclick="setVal('${d}','${g.id}',${v+st})">+${st}</button>`; }
-    return `<div class="gt"><span class="em">${esc(g.e)}</span><div><strong>${esc(g.n)}</strong><small>${sub}</small></div><div class="gb-row">${b}</div></div>`;
+    else b=`<button class="gb ${v?'on':''}" aria-label="Log ${esc(g.n)}" onclick="openLog('${d}','${g.id}')">${v?(g.k==='mins'?v+' min':v+(v===1?' meal':' meals')).replace(/ meals?$/,g.id==='meals'?'$&':'×'):'+ Add'}</button>`;
+    return `<div class="gt"><span class="em">${esc(g.e)}</span><div><strong>${esc(g.n)}</strong><small>${sub}${note(d,g.id)?' · '+esc(note(d,g.id)):''}</small></div><div class="gb-row">${b}</div></div>`;
   }).join('');
 }
 
@@ -1012,7 +1046,7 @@ function moveWeek(n){ weekSel=addDays(weekSel||monday(todayKey()),n); if(weekSel
 function tapCell(d,id){
   const g=goals().find(g=>g.id===id), v=val(d,g);
   if(AUTO[id]){ showToast(id==='sugar'?'Set by your daily check-in':'Set when you log it in Gym'); return; }
-  setVal(d,id,g.k==='days'?(v?0:1):g.k==='mins'?(v>=90?0:v+15):(v>=3?0:v+1));
+  if(g.k==='days') setVal(d,id,v?0:1); else openLog(d,id);
 }
 function renderGoalWeek(){
   const now=monday(todayKey()), m=weekSel||now, ds=weekOf(m), t=todayKey(), sh=d=>new Date(d+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
@@ -1045,6 +1079,7 @@ function renderGoalYear(){
   const W=Object.entries(L().w).filter(([,w])=>w.t).sort((a,b)=>b[0].localeCompare(a[0]));
   document.getElementById('goals-year').innerHTML=`<div class="card"><div class="card-head" style="margin-bottom:6px"><div class="card-title">${y} so far</div></div><p class="card-note" style="margin-bottom:8px">Share of target hit. Tap a goal for its calendar.</p>${R.map(([x,r])=>`<button class="yr" aria-pressed="${x===g}" onclick="pickYearGoal('${x.id}')"><span class="em">${esc(x.e)}</span><span>${esc(x.n)}</span><b>${on?Math.round(r*100)+'%':'–'}</b><span class="bar"><i style="width:${r*100}%"></i></span></button>`).join('')}</div>`
     +(g?`<div class="card"><div class="card-head"><div class="card-title">${esc(g.n)}</div></div><div class="cal">${cal}</div></div>`:'')
+    +(g&&g.k!=='days'&&Object.keys(L().d).some(d=>inYear(d,y)&&val(d,g))?`<div class="card"><div class="card-title" style="margin-bottom:8px">Log</div>${Object.keys(L().d).filter(d=>inYear(d,y)&&val(d,g)).sort().reverse().map(d=>`<div class="recap-row"><span>${formatDate(d)}${note(d,g.id)?' · '+esc(note(d,g.id)):''}</span><b>${val(d,g)}${g.k==='mins'?' min':''}</b></div>`).join('')}</div>`:'')
     +(W.length?`<div class="card"><div class="card-title" style="margin-bottom:8px">Weekly lines</div>${W.map(([d,w])=>`<div class="recap-row" style="display:block"><small style="color:var(--muted2)">Week of ${formatDate(d)}</small><br>${esc(w.t)}</div>`).join('')}</div>`:'');
 }
 
@@ -1591,7 +1626,7 @@ function init(){
   requestAnimationFrame(frame);
   loadState(); initDatePicker(); renderAll(); // show what is on the phone straight away, sync after
   if(scriptUrl){ document.getElementById('syncSetupCard').classList.add('hidden'); loadFromSheet(); }
-  else setSyncStatus('','Not synced · Set up in Settings');
+  else setSyncStatus('','Not synced · tap');
 }
 // The app stays open for days on a phone, so roll over at midnight and catch up on return
 function wake(){
