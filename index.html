@@ -245,6 +245,30 @@ textarea{width:100%;min-height:84px;resize:none;margin-bottom:12px;}
 dialog{margin:auto;border:1px solid var(--line2);border-radius:18px;background:var(--raise);color:var(--text);padding:24px;width:min(400px,calc(100vw - 32px));max-height:90vh;overflow:auto;}
 dialog[open]{animation:in .35s cubic-bezier(.2,.7,.2,1);}
 dialog::backdrop{background:rgba(3,4,6,.78);}
+/* after a session */
+#doneDlg{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;margin:0;padding:0;background:radial-gradient(120% 60% at 50% 18%,#171c27,#07080b 75%);}
+.done{max-width:440px;min-height:100%;margin:0 auto;padding:calc(36px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:30px;}
+.done .top{text-align:center;}
+.done .num{font-size:112px;font-weight:200;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;}
+.done .say{font-size:21px;line-height:1.35;font-weight:400;letter-spacing:-.01em;margin-top:18px;text-wrap:balance;animation:in .7s .9s both;}
+.done .mile{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;margin-top:12px;animation:in .7s 1.3s both;}
+.done .mile .i{width:17px;height:17px;}
+.done .end{margin-top:auto;}
+.ch-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;}
+.ch-head b{font-size:15px;font-weight:500;}
+.ch-head span{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+.bars{display:flex;align-items:flex-end;gap:8px;height:112px;border-bottom:1px solid var(--line2);}
+.bars button{flex:1;height:100%;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:13px;color:transparent;font-variant-numeric:tabular-nums;padding:0;}
+.bars button.show,.bars button:hover,.bars button:focus-visible{color:var(--text);}
+.bars i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:#4a505e;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--n)*70ms);}
+.bars .now i{background:var(--accent);}
+@keyframes grow{from{transform:scaleY(0);}}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;}
+.trend{display:block;width:100%;height:auto;overflow:visible;}
+.trend .ln{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 1.3s .8s cubic-bezier(.4,0,.2,1) both;}
+@keyframes draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+.trend .pt{animation:fade .5s 1.9s both;}
+@keyframes fade{from{opacity:0;}}
 dialog label{display:block;font-size:13px;color:var(--muted2);margin-bottom:16px;}
 dialog input,dialog select{display:block;width:100%;margin-top:7px;background:var(--bg);}
 .picks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px;}
@@ -419,6 +443,7 @@ dialog input,dialog select{display:block;width:100%;margin-top:7px;background:va
       <div class="score-box"><div class="score-val blue" id="activeDays">0</div><div class="score-label">Active days</div></div>
     </div>
     <div class="tabs" id="yearTabs"></div>
+    <button class="btn-secondary" id="seeProgress" style="margin-bottom:24px" onclick="showDone()">See my progress</button>
     <div class="card" id="recap"></div>
     <div class="section-title">Sessions</div>
     <div id="allSessions"></div>
@@ -508,6 +533,7 @@ dialog input,dialog select{display:block;width:100%;margin-top:7px;background:va
   <button class="btn-primary">Save</button>
   <button type="button" class="btn-secondary" onclick="document.getElementById('logDlg').close()">Cancel</button>
 </form></dialog>
+<dialog id="doneDlg" aria-label="Your progress"><div class="done" id="done"></div></dialog>
 <dialog id="sitDlg" style="text-align:center"><div class="card-title">Sit quiet</div><div class="breath"></div><div class="score-val" id="sitClock" style="font-size:48px;margin-bottom:16px"></div><button class="btn-secondary" onclick="endSit()">Stop</button></dialog>
 
 <script>
@@ -1347,6 +1373,58 @@ function sheetNotes(s){
   const c=s.cardioDetails||{}, u={duration:'min',speed:'km/h',incline:'% incline',distance:'km',pace:'min/km',rounds:'rounds'};
   return [s.cardioType,...Object.keys(u).filter(k=>c[k]).map(k=>c[k]+(k==='incline'?'':' ')+u[k]),s.pushups?s.pushups+' push-ups':'',s.notes].filter(Boolean).join(' · ');
 }
+// ═══ THE MOMENT AFTER A SESSION ═══
+const runKm=s=>isRun(s)?parseFloat(s.cardioDetails?.distance||(/([\d.]+) km(?!\/h)/.exec(s.notes||'')||[])[1])||0:0;
+// every day's top weight for one exercise, oldest first
+function liftLine(name){
+  const by={}; state.sessions.forEach(s=>(s.exercises||[]).forEach(e=>{ if(e.name===name&&e.sets?.length){ const w=topSet(e).weight||0; if(w) by[s.date]=Math.max(by[s.date]||0,w); } }));
+  return Object.entries(by).sort().map(([d,v])=>({d,v}));
+}
+function pickTrend(session){
+  const names=s=>(s.exercises||[]).filter(e=>e.sets?.length&&topSet(e).weight).map(e=>e.name), out=[];
+  const pool=session?names(session):[...new Set(state.sessions.flatMap(names))];
+  pool.forEach(n=>{ const p=liftLine(n); if(p.length>1){ const prev=Math.max(...p.slice(0,-1).map(x=>x.v)), last=p[p.length-1].v; out.push({name:n,unit:'kg',p,best:last>prev,by:last-prev,gain:last/p[0].v}); } });
+  if(!session||runKm(session)){ const p=state.sessions.filter(runKm).map(s=>({d:s.date,v:runKm(s)})); if(p.length>1){ const prev=Math.max(...p.slice(0,-1).map(x=>x.v)), last=p[p.length-1].v; out.push({name:'Run distance',unit:'km',p,best:last>prev,by:last-prev,gain:last/p[0].v}); } }
+  return out.sort((a,b)=>(b.best-a.best)||(b.gain-a.gain)||(b.p.length-a.p.length))[0];
+}
+const nice=v=>String(+v.toFixed(1));
+function trendSvg(T){
+  const p=T.p.slice(-12), lo=Math.min(...p.map(x=>x.v)), hi=Math.max(...p.map(x=>x.v)), W=340, H=96, X=i=>8+i*(W-52)/(p.length-1), Y=v=>H-12-(hi===lo?.5:(v-lo)/(hi-lo))*(H-34), e=p.length-1;
+  return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.name)}: ${p.map(x=>formatDate(x.d)+' '+nice(x.v)+T.unit).join(', ')}">
+    <path class="ln" pathLength="1" d="M${p.map((x,i)=>X(i).toFixed(1)+' '+Y(x.v).toFixed(1)).join('L')}"/>
+    <g class="pt">${p.slice(0,-1).map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.v)}" r="10" fill="transparent"><title>${formatDate(x.d)}, ${nice(x.v)}${T.unit}</title></circle>`).join('')}
+    <circle cx="${X(e)}" cy="${Y(p[e].v)}" r="5" fill="#dcc08a" stroke="#07080b" stroke-width="2"/><text x="${X(e)+10}" y="${Y(p[e].v)+5}" fill="#eef0f4" font-size="14">${nice(p[e].v)}</text></g></svg>
+    <div class="axis"><span>${formatDate(p[0].d)}, ${nice(p[0].v)}${T.unit}</span><span>${formatDate(p[e].d)}</span></div>`;
+}
+function showDone(session,mile){
+  const t=todayKey(), m=monday(t), y=thisYear(), total=state.sessions.filter(s=>inYear(s.date,y)).length;
+  const wk=[...Array(8)].map((_,i)=>addDays(m,(i-7)*7)).map(a=>({a,n:state.sessions.filter(s=>s.date>=a&&s.date<=addDays(a,6)).length}));
+  const now=wk[7].n, before=wk.slice(0,7).map(w=>w.n), top=Math.max(1,...wk.map(w=>w.n)), T=pickTrend(session), g=goals().find(g=>g.id==='gym'), goal=g&&tAt(g,t)||0;
+  const gymDays=weekOf(m).filter(d=>d>=SEASON&&AUTO.gym(d)).length, left=goal-gymDays, days=7-dayDiff(m,t)-1;
+  // the strongest true thing there is to say
+  let say;
+  if(T?.best) say=`New best on ${T.name==='Run distance'?'distance':esc(T.name)}. Up ${nice(T.by)}${T.unit}.`;
+  else if(session&&total===1) say=`Session one of ${y}. This is where the line starts.`;
+  else if([10,25,50,75,100,150,200].includes(total)) say=`${total} sessions this year.`;
+  else if(goal&&gymDays>=goal) say=`Weekly gym target hit. ${gymDays} of ${goal}.`;
+  else if(before.some(n=>n)&&now>Math.max(...before)) say=`Your best week in two months. ${now} sessions.`;
+  else if(wk[6].n&&now>wk[6].n) say=`Already ahead of last week. ${now} against ${wk[6].n}.`;
+  else if(goal&&left>0&&left<=days+1) say=left===1?'One more gym day to hit your week.':`${left} more gym days to hit your week.`;
+  else say=session?'Another one in the book.':'Every session counts. Keep the line moving.';
+  const ring=now===top?7:wk.findIndex(w=>w.n===top);
+  document.getElementById('done').innerHTML=`<div class="top"><div class="num" id="doneN">${total}</div><div class="card-note" style="font-size:14px">session${total===1?'':'s'} in ${y}${session?', +100 XP':''}</div>
+    <p class="say">${say}</p>${mile?`<div class="mile">${ic(mile.icon)}Milestone: ${mile.name}</div>`:''}</div>
+    <div><div class="ch-head"><b>Sessions a week</b><span id="doneWk">This week, ${now}</span></div>
+      <div class="bars" ${T?'':'style="height:220px"'}>${wk.map((w,i)=>`<button class="${i===7?'now show':i===ring?'show':''}" style="--n:${i}" aria-label="Week of ${formatDate(w.a)}, ${w.n} sessions" onclick="document.getElementById('doneWk').textContent='${i===7?'This week':'Week of '+formatDate(w.a)}, ${w.n}'">${w.n}<i style="height:${w.n?Math.max(6,w.n/top*(T?82:188)):2}px"></i></button>`).join('')}</div>
+      <div class="axis"><span>${formatDate(wk[0].a)}</span><span>This week</span></div></div>
+    ${T?`<div><div class="ch-head"><b>${esc(T.name)}</b><span>${T.p[T.p.length-1].v===T.p[0].v?'Holding steady':(T.p[T.p.length-1].v>T.p[0].v?'+':'−')+nice(Math.abs(T.p[T.p.length-1].v-T.p[0].v))+T.unit+' since '+formatDate(T.p[0].d)}</span></div>${trendSvg({...T,p:T.p.length>12?[T.p[0],...T.p.slice(-11)]:T.p})}</div>`:''}
+    <button class="btn-primary end" onclick="document.getElementById('doneDlg').close()">Done</button>`;
+  const D=document.getElementById('doneDlg'); if(!D.open) D.showModal(); D.scrollTop=0;
+  if(!CALM&&total>1){ const el=document.getElementById('doneN'), a=performance.now(); (function up(n){ const k=Math.min(1,(n-a)/900); el.textContent=Math.round(total*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(up); })(a); }
+  // closing it reveals the dial lighting up the new segment
+  D.onclose=()=>{ if(session&&!CALM){ segs.forEach(x=>{ if(/^s\d+$/.test(x.id)) x.p=0; }); wave=0; } };
+}
+
 async function logWorkout(){
   if(!selectedTypes.size){ showStatus('workoutStatus','Pick at least one session type.','error'); return; }
   const hasGym = selectedTypes.has('Gym');
@@ -1367,7 +1445,8 @@ async function logWorkout(){
     cardioDetails,
     notes:document.getElementById('workoutNotes').value.trim()
   };
-  state.sessions.push(session); saveState(); checkBadges();
+  const had=new Set(state.badges); state.sessions.push(session); saveState(); checkBadges();
+  const mile=BADGE_DEFS.find(b=>state.badges.includes(badgeId(b))&&!had.has(badgeId(b)));
   selectedTypes.clear(); selectedMuscles.clear(); selectedFeel=null; selectedExercises.clear(); addedExercises=[]; selectedCardioType=null;
   document.querySelectorAll('.session-chip').forEach(c=>c.classList.remove('sel'));
   document.querySelectorAll('.cardio-chip').forEach(c=>c.classList.remove('sel'));
@@ -1386,6 +1465,7 @@ async function logWorkout(){
   checkinBack=0; showScreen('today',document.querySelector('.nav-item')); // watch the dial move
   apiCall('logSession',{...session,notes:sheetNotes(session)});
   addXP(100, typeLabel);
+  showDone(session,mile);
 }
 
 // ═══ BODY ═══
