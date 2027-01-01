@@ -292,6 +292,8 @@ body{background:none;}
 .section-title{color:var(--text);letter-spacing:0;font-size:15px;}
 .today-top{display:flex;justify-content:space-between;align-items:center;min-height:38px;}
 .today-top b{font-size:16px;}
+#daysLeft{font-size:13px;color:var(--muted2);margin-bottom:10px;}
+#daysLeft strong{color:var(--gold);}
 .sync-btn{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--text);font:500 13px 'Bricolage',sans-serif;min-height:38px;cursor:pointer;text-align:right;}
 .arena{position:relative;height:330px;margin:0 -16px 16px;touch-action:pan-y;cursor:pointer;}
 .arena canvas{position:absolute;inset:0;width:100%;height:100%;}
@@ -334,7 +336,7 @@ body{background:none;}
 
 <!-- TODAY -->
 <div class="screen active" id="screen-today">
-  <div class="today-top"><b id="todayDate"></b><button class="sync-btn" onclick="showScreen('settings',document.querySelectorAll('.nav-item')[3])"><span class="sync-dot" id="syncDot"></span><span id="syncText">Not synced</span></button></div>
+  <div class="today-top"><div><b id="todayDate"></b><div id="daysLeft"></div></div><button class="sync-btn" onclick="showScreen('settings',document.querySelectorAll('.nav-item')[3])"><span class="sync-dot" id="syncDot"></span><span id="syncText">Not synced</span></button></div>
   <div class="arena" id="arena" onclick="toss()">
     <div class="tally"><div class="w"><b id="hw">0</b><span>wins</span></div><div class="l"><b id="hl">0</b><span>losses</span></div><div class="o"><span id="ho" style="margin-top:4px"></span></div></div>
     <canvas id="pile" role="img" aria-label="Blocks for everything logged today"></canvas>
@@ -756,11 +758,11 @@ async function syncNow() { const ok=await loadFromSheet(); showStatus('settingsS
 // ═══ LEVELS ═══
 const LEVELS_2026=[{name:'Rookie',min:0},{name:'Grinder',min:500},{name:'Athlete',min:1500},{name:'Beast Mode',min:3500},{name:'Shredded 🏆',min:7000}];
 const LEVELS_YEAR=[{name:'Rookie',min:0},{name:'Grinder',min:2000},{name:'Athlete',min:6000},{name:'Contender',min:13000},{name:'Beast Mode',min:23000},{name:'Elite',min:35000},{name:'Shredded 🏆',min:45000}];
-const SEASON='2026-12-29'; // the 2027 season opened early
-const seasonOf=d=>d>=SEASON&&d<'2027'?2027:+(d||'').slice(0,4);
+const SEASON='2027-01-01'; // day one. Goals, check-ins, badges and challenges before this are ignored, not deleted
+const seasonOf=d=>+(d||'').slice(0,4);
 const thisYear=()=>seasonOf(todayKey());
 const inYear=(d,y)=>seasonOf(d)===y;
-const seasonStart=y=>y===2027?SEASON:y+'-01-01';
+const seasonStart=y=>y+'-01-01';
 // From 2027 the level is worked out from that year's log, so every year starts at zero with nothing deleted.
 function yearXP(y){
   if(y<=2026) return Math.max(0,state.xp-state.sessions.filter(x=>x.date>=SEASON).length*100-state.bodyMetrics.filter(x=>x.date>=SEASON).length*30);
@@ -799,16 +801,18 @@ const BADGE_DEFS=[
   {id:'body_log',icon:'📏',name:'First Measurement',check:s=>s.bodyMetrics.length>=1},
 ];
 
+const seasonState=()=>({sessions:state.sessions.filter(x=>x.date>=SEASON),bodyMetrics:state.bodyMetrics.filter(x=>x.date>=SEASON),habits:state.habits});
+const badgeId=b=>b.id+'_27';
 function checkBadges(){
-  let n=false;
-  BADGE_DEFS.forEach(b=>{ if(!state.badges.includes(b.id)&&b.check(state)){ state.badges.push(b.id); showToast(`🏅 Badge: ${b.name}!`); n=true; }});
+  let n=false; const now=seasonState();
+  BADGE_DEFS.forEach(b=>{ if(!state.badges.includes(badgeId(b))&&b.check(now)){ state.badges.push(badgeId(b)); showToast(`🏅 Badge: ${b.name}!`); n=true; }});
   if(n){ saveState(); apiCall('saveState',{key:'badges',value:JSON.stringify(state.badges)},'badges'); }
   renderBadges();
 }
 
 function renderBadges(){
   document.getElementById('badgesRow').innerHTML=BADGE_DEFS.map(b=>`
-    <div class="badge ${state.badges.includes(b.id)?'earned':''}">
+    <div class="badge ${state.badges.includes(badgeId(b))?'earned':''}">
       <span class="badge-icon">${b.icon}</span><div class="badge-name">${b.name}</div>
     </div>`).join('');
 }
@@ -823,7 +827,7 @@ function calcStreak(s){
 function sugarStreak(s){
   const H=(s||state).habits; let d=todayKey(), n=0;
   if(points('sugar',H[d])===null) d=addDays(d,-1);
-  while(points('sugar',H[d])===1){ n++; d=addDays(d,-1); }
+  while(d>=SEASON&&points('sugar',H[d])===1){ n++; d=addDays(d,-1); }
   return n;
 }
 
@@ -855,7 +859,7 @@ function setCheck(key,val){
 function renderCheckin(){
   const d=checkinDay(), h=state.habits[d]||{}, n=logged(d);
   document.getElementById('ciToday').setAttribute('aria-pressed',checkinBack===0);
-  document.getElementById('ciYest').setAttribute('aria-pressed',checkinBack===1);
+  document.getElementById('ciYest').setAttribute('aria-pressed',checkinBack===1); document.getElementById('ciYest').style.display=addDays(todayKey(),-1)<SEASON?'none':'';
   document.getElementById('ciNote').textContent=n===4?'All 4 logged ✓':`${n} of 4 logged`;
   document.getElementById('checkin').innerHTML=CHECKS.map(c=>{
     const v=h['sl_'+c.key]??null, p=points(c.key,h);
@@ -870,8 +874,9 @@ function renderNudge(){
   const t=todayKey(), y=addDays(t,-1), H=state.habits, el=document.getElementById('nudge');
   const belly=[...state.bodyMetrics].reverse().find(m=>m.belly), age=belly?dayDiff(belly.date,t):null;
   let m='';
-  if(!logged(y)) m='Yesterday isn’t logged. Tap Yesterday and fill it in, it takes 10 seconds.';
-  else if(points('sugar',H[y])<1&&points('sugar',H[t])===null) m='Sugar slipped yesterday. Don’t miss twice.';
+  if(t===SEASON&&!logged(t)) m='Day one. Everything is at zero. Log your first block.';
+  else if(y>=SEASON&&!logged(y)) m='Yesterday isn’t logged. Tap Yesterday and fill it in, it takes 10 seconds.';
+  else if(y>=SEASON&&points('sugar',H[y])<1&&points('sugar',H[t])===null) m='Sugar slipped yesterday. Don’t miss twice.';
   else if(age===null||age>=14) m=`${age===null?'No belly measurement yet':`Belly last measured ${age} days ago`}. Log it in Gym → Body, it’s the number that shows recomp.`;
   else if(sugarStreak()>=2) m=`${sugarStreak()} days without sugar. Keep it going.`;
   el.textContent=m; el.style.display=m?'block':'none';
@@ -993,7 +998,7 @@ const AUTO={
   run:d=>state.sessions.some(s=>s.date===d&&isRun(s)),
   'c-water':d=>(state.habits[d]?.sl_water||0)>=2.5
 };
-const val=(d,g)=>AUTO[g.id]?(AUTO[g.id](d)?1:0):+(L().d[d]?.[g.id])||0;
+const val=(d,g)=>AUTO[g.id]?(d>=SEASON&&AUTO[g.id](d)?1:0):d<SEASON?0:+(L().d[d]?.[g.id])||0;
 const tAt=(g,d)=>{ let t=null; g.hist.forEach(h=>{ if(h.from<=d) t=h.t; }); return t; };
 const monday=d=>addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
 const weekOf=m=>[0,1,2,3,4,5,6].map(i=>addDays(m,i));
@@ -1042,7 +1047,7 @@ function renderGoalToday(){
 }
 
 let weekSel=null;
-function moveWeek(n){ weekSel=addDays(weekSel||monday(todayKey()),n); if(weekSel>=monday(todayKey())) weekSel=null; if(weekSel&&weekSel<START) weekSel=monday(START); renderGoalWeek(); }
+function moveWeek(n){ weekSel=addDays(weekSel||monday(todayKey()),n); if(weekSel>=monday(todayKey())) weekSel=null; if(weekSel&&weekSel<SEASON) weekSel=null; renderGoalWeek(); }
 function tapCell(d,id){
   const g=goals().find(g=>g.id===id), v=val(d,g);
   if(AUTO[id]){ showToast(id==='sugar'?'Set by your daily check-in':'Set when you log it in Gym'); return; }
@@ -1052,11 +1057,11 @@ function renderGoalWeek(){
   const now=monday(todayKey()), m=weekSel||now, ds=weekOf(m), t=todayKey(), sh=d=>new Date(d+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
   document.getElementById('gwTitle').textContent=m===now?'This week':sh(m)+' – '+sh(ds[6]);
   document.getElementById('gwScore').textContent=Math.round(weekScore(m)*100)+'% of targets';
-  document.getElementById('gwNext').disabled=m===now; document.getElementById('gwPrev').disabled=addDays(m,-7)<monday(START);
+  document.getElementById('gwNext').disabled=m===now; document.getElementById('gwPrev').disabled=addDays(m,-7)<monday(SEASON);
   document.getElementById('gwDays').innerHTML=ds.map((d,i)=>`<div style="${d===t?'color:var(--text)':''}">${'MTWTFSS'[i]}<br>${+d.slice(8)}</div>`).join('');
   const G=goals(), off=g=>tAt(g,ds[6])===null;
   document.getElementById('gwRows').innerHTML=G.filter(g=>!off(g)).map(g=>`<div class="gw"><button class="gw-head" onclick="editGoal('${g.id}')"><span>${esc(g.e)} ${esc(g.n)}</span><span>${goalUnit(g,progress(g,m))} ✎</span></button><div class="cells">${ds.map(d=>{ const v=val(d,g);
-      const miss=!v&&g.k==='days'&&tAt(g,d)>=7&&d<t&&d>=SEASON; return `<button class="${v?(g.k==='cap'?(count(g,monthTo(d))>tAt(g,d)?'x':'h'):'f'):miss?'l':''} ${AUTO[g.id]?'auto':''}" ${d>t?'disabled':''} aria-label="${esc(g.n)}, ${sh(d)}, ${v?'logged':'not logged'}" onclick="tapCell('${d}','${g.id}')">${v?(g.k==='days'?'✓':v):miss?'✕':''}</button>`; }).join('')}</div></div>`).join('')
+      const miss=!v&&g.k==='days'&&tAt(g,d)>=7&&d<t&&d>=SEASON; return `<button class="${v?(g.k==='cap'?(count(g,monthTo(d))>tAt(g,d)?'x':'h'):'f'):miss?'l':''} ${AUTO[g.id]?'auto':''}" ${d>t||d<SEASON?'disabled':''} aria-label="${esc(g.n)}, ${sh(d)}, ${v?'logged':'not logged'}" onclick="tapCell('${d}','${g.id}')">${v?(g.k==='days'?'✓':v):miss?'✕':''}</button>`; }).join('')}</div></div>`).join('')
     +G.filter(off).map(g=>`<div class="gw"><button class="gw-head" style="opacity:.6" onclick="editGoal('${g.id}')"><span>${esc(g.e)} ${esc(g.n)}</span><span>Paused ✎</span></button></div>`).join('');
   const nt=document.getElementById('weekNote'); if(document.activeElement!==nt) nt.value=L().w[m]?.t||''; nt.dataset.w=m;
 }
@@ -1093,8 +1098,8 @@ const CH=[
   ['water','c-water','💧','Water',21,'2.5 litres or more a day. Ticks from your check-in.'],
   ['cold','c-cold','🚿','Cold finish',30,'End your shower with 60 seconds of cold. Skip it if you have a heart condition or feel unwell.']
 ].map(([id,g,e,n,N,r,w])=>({id,g,e,n,N,r,w}));
-function chDone(c){ const st=L().c[c.id]?.start; if(!st) return 0; const S=new Set(); for(let d=st;d<=todayKey();d=addDays(d,1)) if(val(d,{id:c.g})) S.add(c.w?monday(d):d); return Math.min(c.N,S.size); }
-const currentCh=()=>CH.find(c=>L().c[c.id]?.on&&(chDone(c)<c.N||val(todayKey(),{id:c.g})));
+function chDone(c){ const st=L().c[c.id]?.start; if(!st||st<SEASON) return 0; const S=new Set(); for(let d=st;d<=todayKey();d=addDays(d,1)) if(val(d,{id:c.g})) S.add(c.w?monday(d):d); return Math.min(c.N,S.size); }
+const currentCh=()=>CH.find(c=>L().c[c.id]?.on&&L().c[c.id].start>=SEASON&&(chDone(c)<c.N||val(todayKey(),{id:c.g})));
 function toggleCh(id){
   const c=L().c, was=c[id]?.on&&currentCh()?.id===id;
   CH.forEach(x=>{ if(c[x.id]?.on) c[x.id]={...c[x.id],on:0,u:Date.now()}; });
@@ -1103,7 +1108,7 @@ function toggleCh(id){
 }
 function renderChallenges(){
   const now=currentCh();
-  document.getElementById('goals-challenges').innerHTML=`<p class="card-note" style="margin-bottom:12px">One at a time. A missed day adds a day to the end, it never sends you back to zero.</p><div class="card">${CH.map((c,i)=>{ const n=chDone(c), me=c===now, fin=L().c[c.id]&&n>=c.N, u=c.w?'weeks':'days';
+  document.getElementById('goals-challenges').innerHTML=`<p class="card-note" style="margin-bottom:12px">One at a time. A missed day adds a day to the end, it never sends you back to zero.</p><div class="card">${CH.map((c,i)=>{ const n=chDone(c), me=c===now, fin=n>=c.N, u=c.w?'weeks':'days';
     return `<div class="gt" ${i?'':'style="border-top:0;padding-top:0"'}><span class="em">${c.e}</span><div><strong>${c.n}</strong><small>${me?`${n} of ${c.N} ${u} done`:fin?'Completed ✓':c.N+' '+u}</small></div><button class="gb ${me?'on':''}" ${now&&!me?'disabled':''} onclick="toggleCh('${c.id}')">${me?(n>=c.N?'Finish':'Stop'):fin?'Again':'Start'}</button><small style="grid-column:2/-1">${c.r}</small></div>`; }).join('')}</div>`;
 }
 
@@ -1160,7 +1165,7 @@ function sessionEmoji(types){
 const isRun=s=>s.cardioType==='Run'||(s.types||[]).includes('Run');
 function renderWeekDays(){
   const t=todayKey(), dow=(new Date(t+'T12:00:00').getDay()+6)%7, days=[0,1,2,3,4,5,6].map(i=>addDays(t,i-dow));
-  const on=d=>state.sessions.filter(s=>s.date===d);
+  const on=d=>d<SEASON?[]:state.sessions.filter(s=>s.date===d);
   document.getElementById('weekDays').innerHTML=days.map((d,i)=>{
     const S=on(d);
     return `<div class="week-day"><div class="week-day-label">${'MTWTFSS'[i]}</div>
@@ -1168,7 +1173,7 @@ function renderWeekDays(){
       ${S.length>1?`<div class="week-multi">×${S.length}</div>`:''}</div>`;
   }).join('');
   const cnt=f=>days.filter(f).length, tg=id=>{ const g=goals().find(g=>g.id===id); return g&&tAt(g,t)||0; };
-  const rows=[['Gym',cnt(d=>on(d).some(s=>(s.types||[]).includes('Gym'))),tg('gym')],['Runs',cnt(d=>on(d).some(isRun)),tg('run')],['Check-ins',cnt(d=>logged(d)===4),7]].filter(r=>r[2]>0);
+  const rows=[['Gym',cnt(d=>on(d).some(s=>(s.types||[]).includes('Gym'))),tg('gym')],['Runs',cnt(d=>on(d).some(isRun)),tg('run')],['Check-ins',cnt(d=>d>=SEASON&&logged(d)===4),7]].filter(r=>r[2]>0);
   document.getElementById('weekTargets').innerHTML=rows.map(([l,n,g])=>`<div class="tgt"><span>${l}</span><div class="blocks">${[...Array(Math.max(g,1))].map((_,i)=>`<i class="${i<n?'f':''}" style="--n:${i}"></i>`).join('')}</div><span>${n}/${g}</span></div>`).join('');
   document.getElementById('scoreWeek').textContent=cnt(d=>on(d).length);
 }
@@ -1177,7 +1182,7 @@ function renderWeekDays(){
 function renderRecentActivity(){
   const icons={Gym:'🏋️',Run:'🏃',Walk:'🚶',Cardio:'❤️',HIIT:'⚡',Badminton:'🏸',Pickleball:'🥒',Sauna:'🧖'};
   const el=document.getElementById('recentActivity');
-  const recent=[...state.sessions].reverse().slice(0,5);
+  const recent=seasonState().sessions.reverse().slice(0,5);
   if(!recent.length){ el.innerHTML='<div class="empty"><span class="empty-icon">🏋️</span>No sessions yet. Log your first!</div>'; return; }
   el.innerHTML=recent.map(s=>`
     <div class="activity-item">
@@ -1478,7 +1483,7 @@ async function logBodyMetrics(){
 function renderMetricCards(){
   const el=document.getElementById('metricCards');
   if(!state.bodyMetrics.length){ el.innerHTML='<div style="color:var(--muted);font-size:13px;grid-column:1/-1;">Log your starting point above.</div>'; return; }
-  const first={}, latest={}; state.bodyMetrics.forEach(m=>['weight','belly','chest','arms'].forEach(k=>{ if(m[k]){ first[k]??=m[k]; latest[k]=m[k]; } }));
+  const first={}, latest={}; state.bodyMetrics.forEach(m=>['weight','belly','chest','arms'].forEach(k=>{ if(m[k]){ if(m.date<SEASON) first[k]=m[k]; else first[k]??=m[k]; latest[k]=m[k]; } }));
   const keys=[{key:'weight',label:'Weight',unit:'kg',lower:true},{key:'belly',label:'Belly',unit:'cm',lower:true},{key:'chest',label:'Chest',unit:'cm',lower:false},{key:'arms',label:'Arms',unit:'cm',lower:false}];
   el.innerHTML=keys.map(k=>{
     const val=latest[k.key]??null, start=first[k.key]??null;
@@ -1546,11 +1551,11 @@ function renderRecap(y,S){
 }
 
 function renderHabitsTab(){
-  const H=state.habits, days=Object.keys(H).filter(logged), avgOf=d=>{ const p=CHECKS.map(c=>points(c.key,H[d])).filter(p=>p!==null); return p.reduce((a,b)=>a+b,0)/p.length*10; };
+  const H=state.habits, days=Object.keys(H).filter(d=>d>=SEASON&&logged(d)), avgOf=d=>{ const p=CHECKS.map(c=>points(c.key,H[d])).filter(p=>p!==null); return p.reduce((a,b)=>a+b,0)/p.length*10; };
   document.getElementById('sugarStreak').textContent=sugarStreak();
   document.getElementById('sugarTotal').textContent=days.filter(d=>points('sugar',H[d])===1).length;
   document.getElementById('avgDisc').textContent=days.length?Math.round(days.reduce((a,d)=>a+avgOf(d),0)/days.length)+'/10':'—';
-  document.getElementById('habitHistory').innerHTML=[...Array(14)].map((_,i)=>addDays(todayKey(),-i)).map(d=>{
+  document.getElementById('habitHistory').innerHTML=[...Array(14)].map((_,i)=>addDays(todayKey(),-i)).filter(d=>d>=SEASON).map(d=>{
     const h=H[d]||{}, n=logged(d), hits=CHECKS.filter(c=>points(c.key,h)===1).length;
     const cells=CHECKS.map(c=>{ const p=points(c.key,h), v=h['sl_'+c.key]; return `<span style="opacity:${p===null?.35:1};color:${p===null?'inherit':p===1?'var(--gold)':p?'var(--half)':'var(--red)'}">${c.label.slice(0,2)} ${p===null?'–':v==null?(p?'✓':'✕'):c.show(v)}</span>`; }).join('');
     return `<div class="habit-hist-row"><div class="habit-hist-date">${getDayName(d)}<br>${formatDate(d)}</div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:12px;font-weight:600">${cells}</div><div class="habit-hist-score">${n?hits+'/4':'–'}</div></div>`;
@@ -1603,6 +1608,8 @@ function clearConfirm(){
 function renderAll(){
   shownDay=todayKey();
   document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const y=thisYear(), left=dayDiff(shownDay,y+'-12-31');
+  document.getElementById('daysLeft').innerHTML=left?`<strong>${left}</strong> day${left===1?'':'s'} left in ${y}`:`Last day of ${y}`;
   updateLevelUI(); renderWeekDays(); renderBadges(); renderCheckin(); renderGoals();
   renderRecentActivity(); updateGoalDisplay();
   renderSeason(); syncPile();
